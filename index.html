@@ -445,6 +445,15 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 .demo-wa:hover{background:#15803d}
 .demo-wa[hidden]{display:none}
 #formNote{margin:0;font-size:.85rem;color:#0b1f44;background:#eef3fb;border-radius:10px;padding:.75rem .95rem;font-weight:500}
+
+/* header fit + form height */
+.nav ul a,.brand small,.brand b{white-space:nowrap}
+@media (min-width:1001px) and (max-width:1320px){
+  .nav ul{gap:1.1rem;font-size:.86rem}
+  .brand small{display:none}
+  .nav .btn-red{padding:.8rem 1.1rem;font-size:.88rem}
+}
+.contact>form{align-self:start}
 </style>
 </head>
 <body>
@@ -890,6 +899,13 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 document.getElementById('pwEye').addEventListener('click',()=>{const i=document.getElementById('pwIn');i.type=i.type==='password'?'text':'password'});
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();e.target.querySelectorAll('input').forEach(i=>i.value='');document.getElementById('loginNote').hidden=false});
 
+
+// localized form validation messages
+const VMSG={es:{req:'Por favor complete este campo.',mail:'Escriba un correo electrónico válido.'},en:{req:'Please fill out this field.',mail:'Please enter a valid email address.'},fr:{req:'Veuillez remplir ce champ.',mail:'Veuillez entrer une adresse courriel valide.'}};
+document.querySelectorAll('form input,form textarea,form select').forEach(el=>{
+  el.addEventListener('invalid',()=>{const cur=(document.querySelector('.lang button.on')||{}).dataset?.l;const L=VMSG[cur]||VMSG.es;el.setCustomValidity(el.validity.valueMissing?L.req:(el.validity.typeMismatch?L.mail:''));});
+  el.addEventListener('input',()=>el.setCustomValidity(''));
+});
 // ===== Julio's WhatsApp (digits only, with country code, e.g. 5216531234567) =====
 const JULIO_WA='5216643707082';
 if(JULIO_WA){const a=document.getElementById('demoWa');a.href='https://wa.me/'+JULIO_WA+'?text='+encodeURIComponent('Hola Julio, vi la propuesta del nuevo sitio de SIARMED y me interesa.');a.hidden=false;}
