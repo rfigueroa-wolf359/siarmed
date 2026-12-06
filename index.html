@@ -454,6 +454,24 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
   .nav .btn-red{padding:.8rem 1.1rem;font-size:.88rem}
 }
 .contact>form{align-self:start}
+
+/* privacy */
+.privnote{margin:0;font-size:.78rem;line-height:1.55;color:#64748b;background:#f8fafc;border:1px solid #e6ebf3;border-radius:12px;padding:.8rem .95rem}
+.privnote b{color:#334155}
+.privnote a,.consent a,.lognote a{color:#1b3f86;font-weight:700}
+.consent{display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem;line-height:1.45;color:#334155;cursor:pointer}
+.consent input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:#d33a2c;cursor:pointer}
+.lognote{margin:0;font-size:.78rem;color:#64748b;line-height:1.5}
+#aviso{margin:auto;inset:0;border:0;border-radius:22px;padding:0;width:min(720px,92vw);max-height:86vh;box-shadow:0 40px 90px -20px rgba(11,31,68,.55);color:#0f172a}
+#aviso::backdrop{background:rgba(11,31,68,.55);backdrop-filter:blur(4px)}
+#aviso .av-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#0b1f44,#1b3f86);color:#fff;padding:1.1rem 1.4rem}
+#aviso .av-head h3{margin:0;font-size:1.2rem}
+#aviso .av-x{border:0;background:rgba(255,255,255,.15);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1rem}
+#aviso .av-body{padding:1.2rem 1.4rem 1.6rem;overflow:auto;max-height:calc(86vh - 70px)}
+#aviso h4{margin:1.1rem 0 .35rem;font-size:.95rem;color:#0b1f44}
+#aviso p{margin:0;font-size:.9rem;line-height:1.6;color:#334155}
+#aviso .av-draft{background:#fef3c7;color:#78350f;border-radius:10px;padding:.65rem .85rem;font-size:.82rem}
+#aviso .av-date{margin-top:1.2rem;font-size:.8rem;color:#64748b}
 </style>
 </head>
 <body>
@@ -703,6 +721,7 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
         <label><span data-en="Password" data-fr="Mot de passe">Contraseña</span>
           <span class="pw"><input type="password" id="pwIn" placeholder="••••••••" data-en-ph="••••••••" data-fr-ph="••••••••"><button type="button" class="eye" id="pwEye" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
         <button type="submit" class="btn btn-red" style="width:100%;justify-content:center" data-en="Sign in →" data-fr="Se connecter →">Ingresar →</button>
+        <p class="lognote" data-en="Your medical history is sensitive information. By signing in, you accept the &lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Privacy Notice&lt;/a&gt;." data-fr="Votre dossier médical est une information sensible. En vous connectant, vous acceptez l’&lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Avis de confidentialité&lt;/a&gt;.">Su historial médico es información sensible. Al ingresar, usted acepta el <a href="#aviso" class="open-aviso">Aviso de Privacidad</a>.</p>
         <p class="demo-note" id="loginNote" hidden data-en="Design preview: this form doesn’t send anything. Once live, it connects to SIARMED’s patient system." data-fr="Aperçu de conception : ce formulaire n’envoie rien. Une fois en ligne, il sera relié au système patients de SIARMED.">Vista de diseño: este formulario no envía nada. Al publicarse, se conecta al sistema de pacientes de SIARMED.</p>
       </form>
     </div>
@@ -748,6 +767,8 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
         <label><span data-en="Plan of interest" data-fr="Régime souhaité">Plan de interés</span><select name="plan"><option data-en="Basic" data-fr="De base">Básico</option><option data-en="Comprehensive" data-fr="Complet">Integral</option><option data-en="Discounts" data-fr="Rabais">Descuentos</option><option data-en="Not sure yet" data-fr="Je ne sais pas encore">Aún no sé</option></select></label>
       </div>
       <label><span data-en="Message" data-fr="Message">Mensaje</span><textarea name="mensaje"></textarea></label>
+      <p class="privnote" data-en="&lt;b&gt;Short privacy notice.&lt;/b&gt; SIARMED, located at Calle Morelos 107 Local A, Col. Cuauhtémoc, 83400, San Luis Río Colorado, Sonora, will use your identification and contact details (name, company, phone, email) only to answer your request and prepare your quote. Please do not include medical information in this form. See the full &lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Privacy Notice&lt;/a&gt;." data-fr="&lt;b&gt;Avis de confidentialité abrégé.&lt;/b&gt; SIARMED, situé au Calle Morelos 107 Local A, Col. Cuauhtémoc, 83400, San Luis Río Colorado, Sonora, utilisera vos coordonnées (nom, entreprise, téléphone, courriel) uniquement pour répondre à votre demande et préparer votre soumission. N’incluez aucune information médicale dans ce formulaire. Consultez l’&lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Avis de confidentialité&lt;/a&gt; complet."><b>Aviso de privacidad simplificado.</b> SIARMED, con domicilio en Calle Morelos 107 Local A, Col. Cuauhtémoc, 83400, San Luis Río Colorado, Son., usará sus datos de identificación y contacto (nombre, empresa, teléfono, correo) únicamente para responder su solicitud y elaborar su cotización. No incluya información médica en este formulario. Consulte el <a href="#aviso" class="open-aviso">Aviso de Privacidad</a>.</p>
+      <label class="consent"><input type="checkbox" name="consentimiento" required><span data-en="I have read the &lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Privacy Notice&lt;/a&gt; and agree that SIARMED may use my data to handle my request." data-fr="J’ai lu l’&lt;a href=&quot;#aviso&quot; class=&quot;open-aviso&quot;&gt;Avis de confidentialité&lt;/a&gt; et j’accepte que SIARMED traite mes données pour répondre à ma demande.">He leído el <a href="#aviso" class="open-aviso">Aviso de Privacidad</a> y acepto que SIARMED trate mis datos para atender mi solicitud.</span></label>
       <button class="btn btn-red" type="submit" style="justify-content:center"><span data-en="Send request" data-fr="Envoyer la demande">Enviar solicitud</span></button>
       <p id="formNote" hidden data-en="Design preview: this form doesn’t send anything yet. Once live, requests will go straight to SIARMED’s inbox." data-fr="Aperçu de conception : ce formulaire n’envoie encore rien. Une fois en ligne, les demandes iront directement à SIARMED.">Vista de diseño: este formulario todavía no envía nada. Al publicarse, las solicitudes llegarán directo al correo de SIARMED.</p>
     </form>
@@ -755,10 +776,19 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 </section>
 </main>
 
+
+<dialog id="aviso" aria-labelledby="avisoT">
+  <div class="av-head"><h3 id="avisoT" data-en="Privacy Notice" data-fr="Avis de confidentialité">Aviso de Privacidad</h3><button type="button" class="av-x" aria-label="Cerrar">✕</button></div>
+  <div class="av-body">
+    <p class="av-draft" data-en="Template prepared under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (2025). Pending review and approval by SIARMED and its legal advisor." data-fr="Modèle préparé selon la Loi fédérale mexicaine sur la protection des données personnelles détenues par des particuliers (2025). À faire réviser et approuver par SIARMED et son conseiller juridique.">Modelo preparado conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025). Pendiente de revisión y aprobación por SIARMED y su asesor legal.</p>
+    <h4 data-en="Data controller" data-fr="Responsable">Responsable</h4><p data-en="SIARMED Servicios Médicos Empresariales, located at Calle Morelos 107 Local A, Col. Cuauhtémoc, ZIP 83400, San Luis Río Colorado, Sonora, Mexico, is responsible for processing your personal data." data-fr="SIARMED Servicios Médicos Empresariales, situé au Calle Morelos 107 Local A, Col. Cuauhtémoc, C.P. 83400, San Luis Río Colorado, Sonora, Mexique, est responsable du traitement de vos données personnelles.">SIARMED Servicios Médicos Empresariales, con domicilio en Calle Morelos 107 Local A, Col. Cuauhtémoc, C.P. 83400, San Luis Río Colorado, Sonora, México, es responsable del tratamiento de sus datos personales.</p><h4 data-en="Data we collect" data-fr="Données recueillies">Datos que recabamos</h4><p data-en="Identification and contact data (name, company, phone, email) and employment data from the contracting company. For members, also sensitive personal data: information about your health status, medical history, diagnoses and services received." data-fr="Données d’identification et de contact (nom, entreprise, téléphone, courriel) et données d’emploi de l’entreprise cliente. Pour les membres, également des données personnelles sensibles : état de santé, dossier médical, diagnostics et services reçus.">Datos de identificación y contacto (nombre, empresa, teléfono, correo electrónico) y datos laborales de la empresa contratante. Para afiliados, además, datos personales sensibles: información sobre su estado de salud, historial médico, diagnósticos y servicios recibidos.</p><h4 data-en="Purposes" data-fr="Finalités">Finalidades</h4><p data-en="Primary: answering requests and quotes; enrolling workers and dependents; administering health plans; coordinating care with the provider network; processing reimbursements; and providing online access to medical history. Secondary (you may opt out without affecting service): sending information about new plans and promotions." data-fr="Principales : répondre aux demandes et soumissions; inscrire les travailleurs et leurs personnes à charge; administrer les régimes de santé; coordonner les soins avec le réseau; traiter les remboursements; donner accès au dossier médical en ligne. Secondaires (vous pouvez refuser sans effet sur le service) : vous informer des nouveaux régimes et promotions.">Primarias: responder solicitudes y cotizaciones; afiliar trabajadores y dependientes; administrar planes de salud; coordinar la atención con la red de proveedores; tramitar reembolsos; y dar acceso al historial médico en línea. Secundarias (puede negarse sin afectar el servicio): enviarle información sobre nuevos planes y promociones.</p><h4 data-en="Sensitive data" data-fr="Données sensibles">Datos sensibles</h4><p data-en="Your health data will only be processed with your express written consent, collected at enrollment through a handwritten or electronic signature." data-fr="Vos données de santé ne seront traitées qu’avec votre consentement exprès et écrit, recueilli lors de l’inscription par signature manuscrite ou électronique.">Sus datos de salud solo se tratarán con su consentimiento expreso y por escrito, que se recaba al momento de la afiliación mediante firma autógrafa o electrónica.</p><h4 data-en="Your rights (ARCO) and withdrawal of consent" data-fr="Vos droits (ARCO) et retrait du consentement">Derechos ARCO y revocación</h4><p data-en="You may access, correct, cancel or object to the processing of your data, and withdraw your consent, by sending a request to info@siarmed.com.mx or at our office. We will respond within the time limits set by law." data-fr="Vous pouvez accéder à vos données, les rectifier, les supprimer ou vous opposer à leur traitement, et retirer votre consentement, en écrivant à info@siarmed.com.mx ou à notre bureau. Nous répondrons dans les délais prévus par la loi.">Usted puede acceder, rectificar, cancelar u oponerse al tratamiento de sus datos, así como revocar su consentimiento, enviando una solicitud a info@siarmed.com.mx o en nuestra oficina. Responderemos en los plazos que marca la ley.</p><h4 data-en="Security and changes" data-fr="Sécurité et modifications">Seguridad y cambios</h4><p data-en="We apply administrative, technical and physical security measures to protect your data. Any change to this notice will be posted on this site." data-fr="Nous appliquons des mesures de sécurité administratives, techniques et physiques pour protéger vos données. Toute modification de cet avis sera publiée sur ce site.">Aplicamos medidas de seguridad administrativas, técnicas y físicas para proteger sus datos. Cualquier cambio a este aviso se publicará en este sitio.</p>
+    <p class="av-date" data-en="Last updated: December 2026." data-fr="Dernière mise à jour : décembre 2026.">Última actualización: diciembre de 2026.</p>
+  </div>
+</dialog>
 <footer>
   <div class="wrap">
     <div><b>SIARMED</b> · <span data-en="Health Resources Administrators" data-fr="Administrateurs de ressources en santé">Servicios Médicos Empresariales</span><br>Calle Morelos 107 Local A, San Luis Río Colorado, Sonora</div>
-    <div>© <span id="yr"></span> SIARMED · <span data-en="Design concept" data-fr="Concept de design">Concepto de diseño</span> · <a href="https://siarmed.com.mx/index-6.php" target="_blank" rel="noopener" data-en="Privacy policy" data-fr="Politique de confidentialité">Política de privacidad</a></div>
+    <div>© <span id="yr"></span> SIARMED · <span data-en="Design concept" data-fr="Concept de design">Concepto de diseño</span> · <a href="#aviso" class="open-aviso" data-en="Privacy notice" data-fr="Avis de confidentialité">Política de privacidad</a></div>
   </div>
 </footer>
 
@@ -901,11 +931,19 @@ document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefa
 
 
 // localized form validation messages
-const VMSG={es:{req:'Por favor complete este campo.',mail:'Escriba un correo electrónico válido.'},en:{req:'Please fill out this field.',mail:'Please enter a valid email address.'},fr:{req:'Veuillez remplir ce champ.',mail:'Veuillez entrer une adresse courriel valide.'}};
+const VMSG={es:{chk:'Debe aceptar el Aviso de Privacidad para continuar.',req:'Por favor complete este campo.',mail:'Escriba un correo electrónico válido.'},en:{chk:'Please accept the Privacy Notice to continue.',req:'Please fill out this field.',mail:'Please enter a valid email address.'},fr:{chk:'Veuillez accepter l’avis de confidentialité pour continuer.',req:'Veuillez remplir ce champ.',mail:'Veuillez entrer une adresse courriel valide.'}};
 document.querySelectorAll('form input,form textarea,form select').forEach(el=>{
-  el.addEventListener('invalid',()=>{const cur=(document.querySelector('.lang button.on')||{}).dataset?.l;const L=VMSG[cur]||VMSG.es;el.setCustomValidity(el.validity.valueMissing?L.req:(el.validity.typeMismatch?L.mail:''));});
+  el.addEventListener('invalid',()=>{const cur=(document.querySelector('.lang button.on')||{}).dataset?.l;const L=VMSG[cur]||VMSG.es;el.setCustomValidity(el.validity.valueMissing?(el.type==='checkbox'?L.chk:L.req):(el.validity.typeMismatch?L.mail:''));});
   el.addEventListener('input',()=>el.setCustomValidity(''));
 });
+
+// privacy notice dialog
+(()=>{const d=document.getElementById('aviso');if(!d)return;
+  document.addEventListener('click',e=>{const a=e.target.closest('.open-aviso');if(a){e.preventDefault();d.showModal();}});
+  d.querySelector('.av-x').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  if(location.hash==='#aviso')d.showModal();
+})();
 // ===== Julio's WhatsApp (digits only, with country code, e.g. 5216531234567) =====
 const JULIO_WA='5216643707082';
 if(JULIO_WA){const a=document.getElementById('demoWa');a.href='https://wa.me/'+JULIO_WA+'?text='+encodeURIComponent('Hola Julio, vi la propuesta del nuevo sitio de SIARMED y me interesa.');a.hidden=false;}
