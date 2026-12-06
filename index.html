@@ -472,6 +472,52 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 #aviso p{margin:0;font-size:.9rem;line-height:1.6;color:#334155}
 #aviso .av-draft{background:#fef3c7;color:#78350f;border-radius:10px;padding:.65rem .85rem;font-size:.82rem}
 #aviso .av-date{margin-top:1.2rem;font-size:.8rem;color:#64748b}
+
+/* ===== scripted assistant ===== */
+.bot-fab{position:fixed;right:1.4rem;bottom:calc(1.4rem + env(safe-area-inset-bottom));z-index:70;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#d33a2c,#a3241a);box-shadow:0 18px 40px -12px rgba(211,58,44,.7);display:grid;place-items:center;transition:transform .25s}
+.bot-fab:hover{transform:translateY(-3px) scale(1.04)}
+.bot-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1;transition:opacity .2s,transform .25s}
+.bot-fab .i-x{opacity:0;transform:rotate(-90deg)}
+.bot-fab.open .i-chat{opacity:0;transform:rotate(90deg)}.bot-fab.open .i-x{opacity:1;transform:none}
+.bot-ping{position:absolute;inset:0;border-radius:50%;border:2px solid #d33a2c;animation:botping 2.4s ease-out infinite}
+.bot-fab.open .bot-ping,.bot-fab.seen .bot-ping{display:none}
+@keyframes botping{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.bot-panel{position:fixed;right:1.4rem;bottom:calc(6.2rem + env(safe-area-inset-bottom));z-index:70;width:min(380px,calc(100vw - 1.4rem));height:min(580px,calc(100vh - 9rem));display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -25px rgba(11,31,68,.6);border:1px solid #e6ebf3;transform-origin:100% 100%;animation:botin .28s cubic-bezier(.2,.9,.3,1.2)}
+.bot-panel[hidden]{display:none}
+@keyframes botin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.bot-head{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;color:#fff;background:linear-gradient(120deg,#0b1f44,#1b3f86)}
+.bot-head b{display:block;font-size:.98rem}.bot-head small{opacity:.8;font-size:.74rem}
+.bot-head>div{flex:1}
+.bot-av{width:40px;height:40px;border-radius:12px;background:#fff;overflow:hidden;flex:none;display:grid;place-items:center}
+.bot-av img{width:100%;height:100%;object-fit:cover}
+.bot-reset{border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.bot-reset svg,.bot-in svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bot-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#f6f8fc}
+.bm{max-width:86%;padding:.65rem .85rem;border-radius:16px;font-size:.88rem;line-height:1.5;animation:botin .22s ease-out}
+.bm.b{align-self:flex-start;background:#fff;color:#1e293b;border:1px solid #e6ebf3;border-bottom-left-radius:6px}
+.bm.u{align-self:flex-end;background:#1b3f86;color:#fff;border-bottom-right-radius:6px}
+.bm.warn{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.bm .acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.bm .acts a{font-size:.78rem;font-weight:700;text-decoration:none;color:#1b3f86;background:#eef3fb;border-radius:999px;padding:.35rem .7rem}
+.bm .acts a.red{background:#d33a2c;color:#fff}
+.bm.typing{display:flex;gap:4px;padding:.8rem .9rem}
+.bm.typing i{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:bdot 1s infinite}
+.bm.typing i:nth-child(2){animation-delay:.15s}.bm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.bot-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .8rem;border-top:1px solid #eef2f7;scrollbar-width:none}
+.bot-chips::-webkit-scrollbar{display:none}
+.bot-chips button{flex:none;border:1px solid #dbe2ee;background:#fff;color:#0b1f44;font:inherit;font-size:.78rem;font-weight:600;padding:.4rem .75rem;border-radius:999px;cursor:pointer}
+.bot-chips button:hover{border-color:#1b3f86;background:#eef3fb}
+.bot-in{display:flex;gap:.5rem;padding:.6rem .8rem .3rem}
+.bot-in input{flex:1;min-width:0;border:1.5px solid #dbe2ee;border-radius:12px;padding:.7rem .85rem;font:inherit;font-size:.9rem;background:#f8fafc}
+.bot-in input:focus{outline:none;border-color:#1b3f86;background:#fff}
+.bot-in button{flex:none;width:44px;border:0;border-radius:12px;background:#d33a2c;color:#fff;cursor:pointer;display:grid;place-items:center}
+.bot-foot{margin:0;padding:.2rem .9rem .7rem;font-size:.68rem;color:#94a3b8;text-align:center}
+@media (max-width:1000px){
+  .bot-fab{bottom:calc(5.6rem + env(safe-area-inset-bottom));right:1rem;width:54px;height:54px}
+  .bot-panel{right:.7rem;left:.7rem;width:auto;bottom:calc(10rem + env(safe-area-inset-bottom));height:min(560px,calc(100vh - 12.5rem))}
+}
+@media print{.bot-fab,.bot-panel{display:none}}
 </style>
 </head>
 <body>
@@ -785,6 +831,27 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
     <p class="av-date" data-en="Last updated: December 2026." data-fr="Dernière mise à jour : décembre 2026.">Última actualización: diciembre de 2026.</p>
   </div>
 </dialog>
+
+<!-- SCRIPTED ASSISTANT (demo) -->
+<button class="bot-fab" id="botFab" aria-label="Asistente Virtual SIARMED" aria-expanded="false" aria-controls="botPanel">
+  <span class="bot-ping"></span>
+  <svg class="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+  <svg class="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="bot-panel" id="botPanel" role="dialog" aria-label="Asistente Virtual SIARMED" hidden>
+  <div class="bot-head">
+    <span class="bot-av"><img src="images/siarmed-emblem.jpg" alt=""></span>
+    <div><b id="botTitle">Asistente Virtual SIARMED</b><small id="botSub">Respuestas al instante · Demo</small></div>
+    <button class="bot-reset" id="botReset" title="Reiniciar"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+  </div>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <div class="bot-chips" id="botChips"></div>
+  <form class="bot-in" id="botForm" autocomplete="off">
+    <input id="botInput" maxlength="200" placeholder="Escriba su pregunta…">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </form>
+  <p class="bot-foot" id="botFoot">No escriba datos médicos ni personales. Este asistente no da consejo médico.</p>
+</div>
 <footer>
   <div class="wrap">
     <div><b>SIARMED</b> · <span data-en="Health Resources Administrators" data-fr="Administrateurs de ressources en santé">Servicios Médicos Empresariales</span><br>Calle Morelos 107 Local A, San Luis Río Colorado, Sonora</div>
@@ -943,6 +1010,129 @@ document.querySelectorAll('form input,form textarea,form select').forEach(el=>{
   d.querySelector('.av-x').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
   if(location.hash==='#aviso')d.showModal();
+})();
+
+// ===== Scripted assistant (demo: fixed answers, no AI, nothing is sent anywhere) =====
+(()=>{
+const fab=document.getElementById('botFab'),panel=document.getElementById('botPanel'),log=document.getElementById('botLog'),
+      chips=document.getElementById('botChips'),form=document.getElementById('botForm'),input=document.getElementById('botInput');
+if(!fab)return;
+const L=()=>{const b=document.querySelector('.lang button.on');return (b&&b.dataset.l)||'es'};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
+const TEL='<a href="tel:+526535363542">(653) 536-3542</a>';
+const UI={
+ es:{title:'Asistente Virtual SIARMED',sub:'Respuestas al instante · Demo',ph:'Escriba su pregunta…',foot:'No escriba datos médicos ni personales. Este asistente no da consejo médico.',
+     hi:'¡Hola! 👋 Soy el asistente virtual de SIARMED. Puedo ayudarle con planes, red médica, acceso a pacientes, reembolsos y contacto. ¿En qué le ayudo?',
+     chips:['Planes de salud','¿Cómo me atiendo?','Red médica','Reembolsos','Acceso pacientes','Cotización','Contacto']},
+ en:{title:'SIARMED Virtual Assistant',sub:'Instant answers · Demo',ph:'Type your question…',foot:'Please don’t enter medical or personal details. This assistant does not give medical advice.',
+     hi:'Hi! 👋 I’m the SIARMED virtual assistant. I can help with plans, the provider network, patient access, reimbursements and contact info. How can I help?',
+     chips:['Health plans','How do I get care?','Provider network','Reimbursements','Patient login','Get a quote','Contact']},
+ fr:{title:'Assistant virtuel SIARMED',sub:'Réponses instantanées · Démo',ph:'Écrivez votre question…',foot:'N’entrez aucune donnée médicale ou personnelle. Cet assistant ne donne pas d’avis médical.',
+     hi:'Bonjour! 👋 Je suis l’assistant virtuel SIARMED. Je peux vous aider avec les régimes, le réseau médical, l’accès patients, les remboursements et les coordonnées. Comment puis-je vous aider?',
+     chips:['Régimes de santé','Comment obtenir des soins?','Réseau médical','Remboursements','Accès patients','Soumission','Contact']}
+};
+// intents: k = keywords (accent-free), a = answers, x = action buttons [label es,en,fr, href, cls]
+const I=[
+ {id:'emerg',k:['emergencia','urgencia','urgente','dolor de pecho','no puedo respirar','desmayo','sangrado','accidente','infarto','emergency','chest pain','cant breathe','bleeding','heart attack','unconscious','urgence','douleur thoracique','saignement'],
+  w:1,a:{es:'🚨 Si es una emergencia, llame al <b>911</b> o acuda de inmediato a la sala de urgencias más cercana. Después avise a SIARMED al '+TEL+' para dar seguimiento a su caso.',
+        en:'🚨 If this is an emergency, call <b>911</b> or go to the nearest emergency room right away. Afterwards, notify SIARMED at '+TEL+' so they can follow up on your case.',
+        fr:'🚨 En cas d’urgence, composez le <b>911</b> ou rendez-vous immédiatement à l’urgence la plus proche. Ensuite, avisez SIARMED au '+TEL+' pour le suivi de votre dossier.'},
+  x:[['Llamar al 911','Call 911','Appeler le 911','tel:911','red']]},
+ {id:'med',k:['sintoma','dolor','fiebre','tos','me duele','diagnostico','medicamento','pastilla','dosis','tratamiento','enfermedad','embarazo','symptom','pain','fever','cough','hurts','medication','pill','dose','treatment','disease','pregnan','symptome','fievre','toux','medicament','traitement','maladie'],
+  a:{es:'No puedo dar consejo médico ni evaluar síntomas 🩺. Lo mejor es consultar a su <b>médico de primer contacto</b> de la red SIARMED, que puede atenderle y referirle con un especialista si hace falta. Si los síntomas son graves, llame al 911.',
+     en:'I can’t give medical advice or assess symptoms 🩺. Please see your <b>primary care doctor</b> in the SIARMED network, who can treat you and refer you to a specialist if needed. If symptoms are severe, call 911.',
+     fr:'Je ne peux pas donner d’avis médical ni évaluer des symptômes 🩺. Consultez votre <b>médecin de premier recours</b> du réseau SIARMED, qui pourra vous orienter vers un spécialiste au besoin. Si les symptômes sont graves, composez le 911.'},
+  x:[['Ver red médica','See provider network','Voir le réseau','#red']]},
+ {id:'plans',k:['plan','planes','basico','integral','integrales','cobertura','cubre','beneficio','descuento','credito','financiamiento','plans','coverage','cover','covered','benefit','discount','credit','financing','regime','regimes','couverture','rabais'],
+  a:{es:'SIARMED ofrece 4 opciones:<br>• <b>Plan Básico</b>: necesidades médicas elementales del trabajador y sus dependientes.<br>• <b>Planes Integrales</b>: para ejecutivos, con mayor cobertura, dental y óptica.<br>• <b>Descuentos</b>: tarjetas para servicios no cubiertos, como dental y óptica.<br>• <b>Sistemas de Crédito</b>: financiamiento para necesidades de salud específicas.<br>La cobertura exacta depende del plan contratado por su empresa.',
+     en:'SIARMED offers 4 options:<br>• <b>Basic Plan</b>: essential medical needs for workers and their dependents.<br>• <b>Comprehensive Plans</b>: for executives, with broader coverage, dental and vision.<br>• <b>Discounts</b>: cards for services not covered, such as dental and vision.<br>• <b>Credit Systems</b>: financing for specific health needs.<br>Exact coverage depends on the plan your employer chose.',
+     fr:'SIARMED offre 4 options :<br>• <b>Régime de base</b> : besoins médicaux essentiels du travailleur et de ses personnes à charge.<br>• <b>Régimes complets</b> : pour les cadres, avec une couverture élargie, dentaire et optique.<br>• <b>Rabais</b> : cartes pour les services non couverts, comme le dentaire et l’optique.<br>• <b>Systèmes de crédit</b> : financement pour des besoins de santé précis.<br>La couverture exacte dépend du régime choisi par votre employeur.'},
+  x:[['Ver planes','See plans','Voir les régimes','#planes'],['Pedir cotización','Get a quote','Demander une soumission','#contacto']]},
+ {id:'care',k:['como me atiendo','atender','atencion','consulta','cita','medico familiar','primer contacto','referencia','referido','especialista','como funciona','get care','appointment','visit','primary care','family doctor','referral','specialist','how does it work','soins','rendez vous','medecin de famille','reference','specialiste'],
+  a:{es:'Así funciona la atención:<br>1️⃣ Confirme con <b>Recursos Humanos</b> de su empresa que está afiliado.<br>2️⃣ Elija su <b>médico de primer contacto</b> dentro de la red.<br>3️⃣ Para ver a un <b>especialista</b>, su médico le da una referencia.<br>4️⃣ En una emergencia, acuda a urgencias y avise a SIARMED.<br>Los copagos dependen del plan de su empresa.',
+     en:'Here’s how care works:<br>1️⃣ Check with your company’s <b>HR department</b> that you’re enrolled.<br>2️⃣ Choose your <b>primary care doctor</b> in the network.<br>3️⃣ To see a <b>specialist</b>, your doctor gives you a referral.<br>4️⃣ In an emergency, go to the ER and notify SIARMED.<br>Copays depend on your employer’s plan.',
+     fr:'Voici comment fonctionnent les soins :<br>1️⃣ Vérifiez auprès des <b>ressources humaines</b> de votre entreprise que vous êtes inscrit.<br>2️⃣ Choisissez votre <b>médecin de premier recours</b> dans le réseau.<br>3️⃣ Pour voir un <b>spécialiste</b>, votre médecin vous donne une référence.<br>4️⃣ En cas d’urgence, allez à l’urgence et avisez SIARMED.<br>Les quotes-parts dépendent du régime de votre employeur.'},
+  x:[['Buscar médico','Find a doctor','Trouver un médecin','#red']]},
+ {id:'net',k:['red','red medica','medico','medicos','doctor','doctores','hospital','farmacia','laboratorio','dentista','directorio','proveedor','proveedores','ciudad','mexicali','algodones','juarez','san luis','network','doctors','pharmacy','lab','dentist','directory','provider','providers','city','reseau','medecin','medecins','pharmacie','laboratoire','fournisseur','ville'],
+  a:{es:'La red de SIARMED incluye médicos de muchas especialidades, hospitales, farmacias, laboratorios, imagenología y dental en ciudades de la frontera, como San Luis Río Colorado, Los Algodones, Mexicali y Cd. Juárez. En la sección <b>Red Médica</b> puede buscar por nombre, especialidad o ciudad.',
+     en:'The SIARMED network includes doctors in many specialties, hospitals, pharmacies, labs, imaging and dental care in border cities such as San Luis Río Colorado, Los Algodones, Mexicali and Cd. Juárez. In the <b>Provider Network</b> section you can search by name, specialty or city.',
+     fr:'Le réseau SIARMED comprend des médecins de nombreuses spécialités, des hôpitaux, des pharmacies, des laboratoires, de l’imagerie et des soins dentaires dans des villes frontalières comme San Luis Río Colorado, Los Algodones, Mexicali et Cd. Juárez. Dans la section <b>Réseau médical</b>, vous pouvez chercher par nom, spécialité ou ville.'},
+  x:[['Abrir Red Médica','Open provider network','Ouvrir le réseau','#red']]},
+ {id:'reimb',k:['reembolso','reembolsar','reclamo','factura','pague','pagar','fuera de red','reimbursement','reimburse','claim','receipt','paid','out of network','remboursement','rembourser','reclamation','recu','hors reseau'],
+  a:{es:'Para un <b>reembolso</b> (por ejemplo, una emergencia fuera de la red): pague el servicio, guarde la factura y los documentos médicos, y entréguelos a SIARMED. El equipo de Procesamiento de Reembolso revisa el trámite. Para dudas sobre su caso, llame al '+TEL+'.',
+     en:'For a <b>reimbursement</b> (for example, an out-of-network emergency): pay for the service, keep the invoice and medical documents, and submit them to SIARMED. The Reimbursement Processing team reviews the claim. For questions about your case, call '+TEL+'.',
+     fr:'Pour un <b>remboursement</b> (par exemple, une urgence hors réseau) : payez le service, conservez la facture et les documents médicaux, puis remettez-les à SIARMED. L’équipe de traitement des remboursements examine la demande. Pour toute question sur votre dossier, appelez le '+TEL+'.'},
+  x:[['Ver servicio','See service','Voir le service','#rtabs']]},
+ {id:'portal',k:['acceso','portal','login','ingresar','usuario','contrasena','historial','expediente','cuenta','sign in','log in','password','username','medical history','records','account','connexion','mot de passe','dossier','compte'],
+  a:{es:'Los afiliados pueden consultar su <b>historial médico en línea</b> en Acceso a Pacientes con su usuario y contraseña. Si no tiene acceso o lo olvidó, llame a SIARMED al '+TEL+'. Por seguridad, nunca comparta su contraseña, ni aquí.',
+     en:'Members can view their <b>medical history online</b> in Patient Access with their username and password. If you don’t have access or forgot it, call SIARMED at '+TEL+'. For security, never share your password, including here.',
+     fr:'Les membres peuvent consulter leur <b>dossier médical en ligne</b> dans l’Accès patients avec leur nom d’utilisateur et leur mot de passe. Si vous n’avez pas d’accès ou l’avez oublié, appelez SIARMED au '+TEL+'. Par sécurité, ne partagez jamais votre mot de passe, même ici.'},
+  x:[['Ir a Acceso Pacientes','Go to Patient Access','Aller à l’Accès patients','#pacientes']]},
+ {id:'quote',k:['cotizacion','cotizar','precio','costo','cuanto cuesta','contratar','empresa','empleados','afiliar','quote','price','cost','how much','hire','company','employees','enroll','soumission','prix','cout','combien','entreprise','employes'],
+  a:{es:'¡Con gusto! SIARMED diseña planes a la medida de cada empresa. Llene el formulario de <b>cotización</b> con el número de empleados y el plan de interés, y un asesor le contactará.',
+     en:'Happy to help! SIARMED designs plans tailored to each company. Fill out the <b>quote</b> form with your number of employees and the plan you’re interested in, and an advisor will contact you.',
+     fr:'Avec plaisir! SIARMED conçoit des régimes sur mesure pour chaque entreprise. Remplissez le formulaire de <b>soumission</b> avec votre nombre d’employés et le régime souhaité, et un conseiller vous contactera.'},
+  x:[['Pedir cotización','Get a quote','Demander une soumission','#contacto','red']]},
+ {id:'contact',k:['contacto','telefono','llamar','correo','email','direccion','oficina','ubicacion','donde estan','horario','whatsapp','contact','phone','call','address','office','location','where','hours','telephone','courriel','adresse','bureau','heures'],
+  a:{es:'📞 Desde México: '+TEL+'<br>📞 Desde EE.UU.: <a href="tel:+526535363542">011 52 (653) 536-3542</a><br>✉️ <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a><br>📍 Calle Morelos 107 Local A, Col. Cuauhtémoc, San Luis Río Colorado, Son.',
+     en:'📞 From Mexico: '+TEL+'<br>📞 From the US: <a href="tel:+526535363542">011 52 (653) 536-3542</a><br>✉️ <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a><br>📍 Calle Morelos 107 Local A, Col. Cuauhtémoc, San Luis Río Colorado, Sonora.',
+     fr:'📞 Du Mexique : '+TEL+'<br>📞 Des États-Unis : <a href="tel:+526535363542">011 52 (653) 536-3542</a><br>✉️ <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a><br>📍 Calle Morelos 107 Local A, Col. Cuauhtémoc, San Luis Río Colorado, Sonora.'},
+  x:[['Cómo llegar','Directions','Itinéraire','https://www.google.com/maps/search/?api=1&query=Calle+Morelos+107,+Cuauht%C3%A9moc,+83400+San+Luis+R%C3%ADo+Colorado,+Sonora']]},
+ {id:'about',k:['quienes son','que es siarmed','nosotros','experiencia','anos','servicios','que hacen','calidad','auditoria','about','who are you','what is siarmed','experience','services','what do you do','quality','audit','qui etes vous','experience','services','qualite'],
+  a:{es:'SIARMED (Servicios Médicos Empresariales) administra planes de salud privados para trabajadores, con más de 24 años de experiencia en la frontera. Sus servicios incluyen control de calidad de proveedores, contención de costos, auditorías, diagnósticos empresariales, atención personalizada y procesamiento de reembolsos.',
+     en:'SIARMED (Business Medical Services) administers private health plans for workers, with more than 24 years of experience on the border. Services include provider quality control, cost containment, audits, business diagnostics, personal service and reimbursement processing.',
+     fr:'SIARMED (Services médicaux aux entreprises) administre des régimes de santé privés pour les travailleurs, avec plus de 24 ans d’expérience à la frontière. Ses services comprennent le contrôle de la qualité des fournisseurs, le contrôle des coûts, les audits, les diagnostics d’entreprise, le service personnalisé et le traitement des remboursements.'},
+  x:[['Conocer más','Learn more','En savoir plus','#nosotros']]},
+ {id:'privacy',k:['privacidad','datos personales','aviso','arco','privacy','personal data','data','confidentialite','donnees'],
+  a:{es:'SIARMED protege sus datos conforme a la Ley Federal de Protección de Datos Personales. Puede leer el Aviso de Privacidad completo y ejercer sus derechos ARCO escribiendo a info@siarmed.com.mx.',
+     en:'SIARMED protects your data under Mexico’s Federal Personal Data Protection Law. You can read the full Privacy Notice and exercise your ARCO rights by writing to info@siarmed.com.mx.',
+     fr:'SIARMED protège vos données conformément à la loi fédérale mexicaine sur la protection des données personnelles. Vous pouvez lire l’avis de confidentialité complet et exercer vos droits ARCO en écrivant à info@siarmed.com.mx.'},
+  x:[['Leer aviso','Read notice','Lire l’avis','#aviso','open-aviso']]},
+ {id:'lang',k:['idioma','ingles','espanol','frances','language','english','spanish','french','langue','anglais','espagnol','francais'],
+  a:{es:'Este sitio y el asistente están disponibles en español, inglés y francés. Cambie el idioma con los botones ES · EN · FR en la parte superior.',
+     en:'This site and the assistant are available in Spanish, English and French. Switch languages with the ES · EN · FR buttons at the top.',
+     fr:'Ce site et l’assistant sont offerts en espagnol, en anglais et en français. Changez de langue avec les boutons ES · EN · FR en haut.'}},
+ {id:'hi',k:['hola','buenos dias','buenas tardes','buenas','hello','hi','hey','good morning','bonjour','salut','allo'],
+  a:{es:'¡Hola! ¿En qué le puedo ayudar? Puede elegir una de las opciones de abajo.',en:'Hello! How can I help? You can pick one of the options below.',fr:'Bonjour! Comment puis-je vous aider? Choisissez une option ci-dessous.'}},
+ {id:'thanks',k:['gracias','muchas gracias','ok','listo','perfecto','thanks','thank you','great','merci','parfait'],
+  a:{es:'¡Con gusto! Si necesita algo más, aquí estoy. 😊',en:'You’re welcome! I’m here if you need anything else. 😊',fr:'Avec plaisir! Je suis là si vous avez besoin d’autre chose. 😊'}}
+];
+const FALLBACK={es:'No tengo esa respuesta 🤔. Un asesor de SIARMED puede ayudarle al '+TEL+' o en <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a>. También puede elegir una de las opciones de abajo.',
+  en:'I don’t have that answer 🤔. A SIARMED advisor can help at '+TEL+' or <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a>. You can also pick one of the options below.',
+  fr:'Je n’ai pas cette réponse 🤔. Un conseiller SIARMED peut vous aider au '+TEL+' ou à <a href="mailto:info@siarmed.com.mx">info@siarmed.com.mx</a>. Vous pouvez aussi choisir une option ci-dessous.'};
+const CHIPMAP=['plans','care','net','reimb','portal','quote','contact'];
+const SENS=/\b\d{6,}\b|@[a-z0-9-]+\.[a-z]/i;
+const SENSMSG={es:'🔒 Por su seguridad, no comparta números, contraseñas ni datos personales en este chat.',en:'🔒 For your security, please don’t share numbers, passwords or personal details in this chat.',fr:'🔒 Pour votre sécurité, ne partagez pas de numéros, de mots de passe ni de données personnelles dans ce clavardage.'};
+function match(text){
+  const t=' '+norm(text)+' ';let best=null,score=0;
+  for(const it of I){let s=0;for(const k of it.k){if(t.includes(' '+k+' ')||(k.length>5&&t.includes(k)))s+=k.split(' ').length;}
+    if(it.id==='emerg'&&s)return it; if(it.id==='med'&&s)s+=.5; if(s>score){score=s;best=it;}}
+  return best;
+}
+function bubble(html,who,cls){const d=document.createElement('div');d.className='bm '+who+(cls?' '+cls:'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function acts(it,l){if(!it.x)return'';const i=l==='en'?1:l==='fr'?2:0;
+  return '<div class="acts">'+it.x.map(a=>`<a href="${a[3]}"${/^http/.test(a[3])?' target="_blank" rel="noopener"':''} class="${a[4]||''}" data-go="${a[3].startsWith('#')?a[3]:''}">${a[i]}</a>`).join('')+'</div>';}
+function reply(it){const l=L();const ty=bubble('<i></i><i></i><i></i>','b','typing');
+  setTimeout(()=>{ty.remove();if(!it){bubble(FALLBACK[l],'b');return;}bubble(it.a[l]+acts(it,l),'b',it.id==='emerg'?'warn':'');},550+Math.random()*350);}
+function ask(text){text=text.trim();if(!text)return;bubble(text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])),'u');
+  if(SENS.test(text)){const l=L();setTimeout(()=>bubble(SENSMSG[l],'b','warn'),400);}
+  reply(match(text));}
+function paint(){const l=L(),u=UI[l];document.getElementById('botTitle').textContent=u.title;document.getElementById('botSub').textContent=u.sub;
+  input.placeholder=u.ph;document.getElementById('botFoot').textContent=u.foot;
+  chips.innerHTML=u.chips.map((c,i)=>`<button type="button" data-i="${CHIPMAP[i]}">${c}</button>`).join('');}
+function start(){log.innerHTML='';paint();bubble(UI[L()].hi,'b');}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bubble(b.textContent,'u');reply(I.find(x=>x.id===b.dataset.i));});
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';});
+log.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a||!a.dataset.go)return;
+  if(a.classList.contains('open-aviso'))return; e.preventDefault();const tgt=document.querySelector(a.dataset.go);
+  if(tgt){if(window.innerWidth<=1000)toggle(false);tgt.scrollIntoView({behavior:'smooth',block:'start'});}});
+function toggle(open){panel.hidden=!open;fab.classList.toggle('open',open);fab.classList.add('seen');fab.setAttribute('aria-expanded',open);
+  if(open){if(!log.children.length)start();if(window.innerWidth>1000)setTimeout(()=>input.focus(),200);}}
+fab.addEventListener('click',()=>toggle(panel.hidden));
+document.getElementById('botReset').addEventListener('click',start);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(log.children.length)start();else paint();},50)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
+window.siarmedBot={ask,match,toggle};
 })();
 // ===== Julio's WhatsApp (digits only, with country code, e.g. 5216531234567) =====
 const JULIO_WA='5216643707082';
