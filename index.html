@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1f44">
+<title>SIARMED · Servicios Médicos Empresariales (Concepto de diseño)</title>
+<meta name="description" content="Concepto de diseño para SIARMED: planes de salud privados para trabajadores en la frontera México–Estados Unidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f44; --navy2:#132c5c; --blue:#2f5fb3; --sky:#4f9bff; --teal:#14b8a6;
+  --red:#d33a2c; --ink:#0f172a; --muted:#5b6478; --line:#e5e9f2; --bg:#f6f8fc; --white:#fff;
+  --r:22px; --shadow:0 20px 50px -20px rgba(11,31,68,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--blue))}
+.sec-title{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:.8rem 0 1rem}
+.sec-sub{color:var(--muted);font-size:1.08rem;max-width:620px}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.grad-text{background:linear-gradient(100deg,#7cc4ff 0%,#ffffff 45%,#ffb4a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(135deg,#e2483a,#b8281d);color:#fff;box-shadow:0 12px 28px -10px rgba(211,58,44,.7)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 12px 28px -10px rgba(47,95,179,.7)}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.18)}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn svg{width:18px;height:18px}
+
+/* demo ribbon */
+.demo{background:#fde68a;color:#422006;text-align:center;font-size:.76rem;font-weight:600;padding:.4rem 1rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,31,68,.35)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand img{width:46px;height:auto;border-radius:8px}
+.brand b{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.brand b .r{color:var(--red)}.brand b .n{color:var(--navy)}
+.brand small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.nav ul{display:flex;gap:1.7rem;list-style:none;font-weight:600;font-size:.92rem;color:#334155}
+.nav ul a{text-decoration:none;position:relative;padding:.3rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--red);transition:width .25s}
+.nav ul a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:.7rem}
+.lang{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:inherit;font-size:.78rem;font-weight:800;padding:.35rem .7rem;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--navy);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--navy);transition:.3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+.burger.x span:nth-child(1){top:21px;transform:rotate(45deg)}.burger.x span:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 85% 10%,rgba(79,155,255,.35),transparent 50%),radial-gradient(ellipse at 10% 100%,rgba(211,58,44,.28),transparent 45%),linear-gradient(160deg,#0b1f44 0%,#102a5a 55%,#0b1f44 100%);color:#fff;overflow:hidden;padding:clamp(4rem,8vw,6.5rem) 0 clamp(5rem,9vw,7rem)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .95rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:.8rem;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.7rem);margin:1.3rem 0 1.2rem}
+.hero p.lead{font-size:clamp(1.03rem,1.8vw,1.18rem);color:#c9d6f2;max-width:540px}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.hstats{display:flex;gap:2.2rem;margin-top:2.8rem;flex-wrap:wrap}
+.hstats b{display:block;font-size:2.2rem;font-weight:800;line-height:1}
+.hstats span{font-size:.8rem;color:#9fb3db}
+
+/* map card */
+.mapcard{position:relative;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);padding:1.4rem 1.4rem 1rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.mapcard .top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#c9d6f2;margin-bottom:.6rem}
+.mapcard .top b{color:#fff;font-size:.95rem}
+.mapcard svg text{font-family:"Plus Jakarta Sans",sans-serif}
+.flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.ping{transform-origin:center;transform-box:fill-box;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.floaty{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.8rem 1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;font-size:.82rem;animation:float 6s ease-in-out infinite}
+.floaty b{display:block;font-size:.95rem}
+.floaty .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.f1{left:-1.6rem;bottom:-1.4rem}.f2{right:-1rem;top:-3.2rem;animation-delay:-3s}
+html[lang="fr-CA"] .hero h1{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* industries marquee */
+.ind{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden;padding:1.4rem 0}
+.ind .lbl{text-align:center;font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+.ind .track{display:flex;gap:.8rem;width:max-content;animation:mq 45s linear infinite}
+.ind span{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem;color:#334155;white-space:nowrap}
+.ind span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.logo-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:2.4rem;box-shadow:var(--shadow);position:relative}
+.logo-card::after{content:"";position:absolute;inset:-14px;border-radius:34px;z-index:-1;background:linear-gradient(135deg,rgba(211,58,44,.25),rgba(47,95,179,.25));filter:blur(18px)}
+.yrs{position:absolute;right:-1rem;bottom:-1.4rem;background:var(--navy);color:#fff;border-radius:20px;padding:1rem 1.3rem;box-shadow:var(--shadow)}
+.yrs b{display:block;font-size:2.4rem;line-height:1;font-weight:800}
+.yrs span{font-size:.78rem;color:#9fb3db}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.pillar{border:1px solid var(--line);border-radius:18px;padding:1.2rem;background:#fff}
+.pillar .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:.8rem}
+.pillar h3{font-size:1.02rem;margin-bottom:.3rem}
+.pillar p{font-size:.88rem;color:var(--muted)}
+
+/* plans */
+.plans-bg{background:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:3rem}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.plan .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:1.2rem}
+.plan h3{font-size:1.35rem;margin-bottom:.5rem}
+.plan p{color:var(--muted);font-size:.93rem;margin-bottom:1.2rem}
+.plan ul{list-style:none;display:grid;gap:.55rem;margin-top:auto;font-size:.9rem;font-weight:500}
+.plan li{display:flex;gap:.55rem;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--teal);font-weight:800}
+.plan.feat{background:linear-gradient(160deg,#0b1f44,#1b3f86);color:#fff;border:0;position:relative;box-shadow:0 30px 60px -25px rgba(11,31,68,.7)}
+.plan.feat p{color:#c9d6f2}
+.plan.feat li::before{color:#7cc4ff}
+.plan .tag{position:absolute;top:1.2rem;right:1.2rem;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:.3rem .65rem;border-radius:999px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;counter-reset:s}
+.step{position:relative;padding:1.6rem 1.4rem;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:.8rem}
+.step h3{font-size:1.08rem;margin-bottom:.35rem}
+.step p{color:var(--muted);font-size:.9rem}
+.step:not(:last-child)::after{content:"";position:absolute;top:2.6rem;right:-1rem;width:1rem;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+
+/* network / directory */
+.net{background:linear-gradient(180deg,#0b1f44,#0f2753);color:#fff;overflow:hidden}
+.net .sec-sub{color:#b7c6e6}
+.net .eyebrow{color:#7cc4ff}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.cats span{padding:.45rem .9rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:.84rem;font-weight:600}
+.dir-tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:2.6rem 0 1.4rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.2);background:transparent;color:#dbe6ff;font:inherit;font-size:.85rem;font-weight:700;padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:#fff;color:var(--navy);border-color:#fff}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:0 1rem}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;padding:.85rem 0}
+.search input::placeholder{color:#9fb3db}
+.dir{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.doc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.3rem;transition:transform .25s,background .25s}
+.doc:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
+.doc .h{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--red),var(--blue));flex:0 0 44px}
+.doc h3{font-size:1rem;letter-spacing:-.01em}
+.doc .city{font-size:.78rem;color:#7cc4ff;font-weight:700}
+.doc p{font-size:.86rem;color:#c9d6f2;margin-top:.35rem;display:flex;gap:.5rem}
+.doc p svg{flex:0 0 16px;width:16px;height:16px;margin-top:3px;opacity:.7}
+.doc a.tel{display:inline-flex;margin-top:.9rem;font-weight:700;font-size:.85rem;color:#fff;text-decoration:none;padding:.5rem .9rem;border-radius:10px;background:rgba(255,255,255,.1)}
+.doc a.tel:hover{background:var(--red)}
+.empty{display:none;padding:2rem;text-align:center;color:#9fb3db;border:1px dashed rgba(255,255,255,.2);border-radius:18px}
+.dir-note{margin-top:1.4rem;font-size:.82rem;color:#9fb3db}
+
+/* quality */
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.q{display:flex;gap:1rem;align-items:flex-start;padding:1.4rem;border-radius:18px;border:1px solid var(--line);background:#fff;transition:border-color .25s,box-shadow .25s}
+.q:hover{border-color:rgba(47,95,179,.4);box-shadow:var(--shadow)}
+.q .ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#eef3fd;color:var(--blue)}
+.q:nth-child(3n+2) .ic{background:#fdeeee;color:var(--red)}
+.q:nth-child(3n) .ic{background:#e7f8f6;color:var(--teal)}
+.q h3{font-size:1rem;margin-bottom:.2rem}
+.q p{font-size:.87rem;color:var(--muted)}
+.cert{margin-top:2.2rem;display:flex;gap:1rem;align-items:center;padding:1.2rem 1.4rem;border-radius:18px;background:linear-gradient(90deg,#eef3fd,#fff);border:1px solid var(--line);font-weight:600}
+.cert .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}
+
+/* portal band */
+.portal{background:linear-gradient(120deg,#d33a2c,#a3241a 55%,#0b1f44);color:#fff;border-radius:30px;padding:clamp(2rem,5vw,3.6rem);display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;overflow:hidden;position:relative}
+.portal::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.07)}
+.portal h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:.6rem 0}
+.portal p{color:#ffe2de}
+.portal .eyebrow{color:#fff}
+.portal .eyebrow::before{background:#fff}
+.lock{justify-self:end;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:1.4rem;width:100%;max-width:340px;backdrop-filter:blur(8px);position:relative;z-index:1}
+.lock .f{background:rgba(255,255,255,.14);border-radius:12px;padding:.8rem 1rem;font-size:.86rem;color:#ffe2de;margin-bottom:.7rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+.cinfo{display:grid;gap:.9rem;margin:2rem 0}
+.cinfo a,.cinfo div{display:flex;gap:1rem;align-items:center;text-decoration:none;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s}
+.cinfo a:hover{border-color:var(--blue)}
+.cinfo .ic{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eef3fd;color:var(--blue)}
+.cinfo small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}
+.cinfo b{font-size:.98rem}
+form.card{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:.9rem;align-content:start}
+form h3{font-size:1.4rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{font-size:.8rem;font-weight:700;color:#334155;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;font-size:.95rem;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);background:#fff;outline:0;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,95,179,.12)}
+textarea{min-height:110px;resize:vertical}
+.map{margin-top:1rem;border-radius:20px;overflow:hidden;border:1px solid var(--line);height:240px}
+.map iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--navy);color:#9fb3db;padding:3.5rem 0 6.5rem;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff}
+
+/* mobile bar */
+.mbar{display:none;position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));z-index:60;gap:.5rem;padding:.45rem;border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 40px -12px rgba(11,31,68,.45)}
+.mbar a{flex:1;justify-content:center;padding:.85rem .4rem;font-size:.88rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+
+/* ================= STUNNING v2 ================= */
+/* preloader */
+#loader{position:fixed;inset:0;z-index:300;background:#0b1f44;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ring{position:relative;width:132px;height:132px;display:grid;place-items:center}
+#loader .ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:#ff6b5b;border-right-color:#7cc4ff;animation:spin 1s linear infinite}
+#loader img{width:78px;border-radius:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:90;background:linear-gradient(90deg,var(--red),#ff8a7a,var(--sky));box-shadow:0 0 10px rgba(79,155,255,.6)}
+
+/* hero aurora */
+.hero{isolation:isolate}
+.aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;filter:blur(70px) saturate(1.3);opacity:.9}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:blob 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-12vw;background:#2f5fb3}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:-6vw;top:-8vw;background:#4f9bff;animation-duration:22s;opacity:.6}
+.aurora i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:#d33a2c;animation-duration:26s;opacity:.55}
+.aurora i:nth-child(4){width:24vw;height:24vw;right:18vw;bottom:-6vw;background:#14b8a6;animation-duration:20s;opacity:.4}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vw) scale(1.15)}100%{transform:translate(-4vw,-3vw) scale(.92)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);filter:blur(8px);transition:opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1),filter .9s}
+.hero.go h1 .w{opacity:1;transform:none;filter:none}
+.hero h1.rv{opacity:1;transform:none}
+/* ECG line */
+.ecg{position:absolute;left:0;right:0;bottom:2.2rem;height:90px;z-index:0;pointer-events:none;opacity:.55}
+.ecg path{fill:none;stroke:url(#ecgg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 5s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:1400}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* glass map card: animated gradient border + 3D */
+.mapwrap{perspective:1200px}
+.mapcard{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.7,.2,1);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.mapcard::before{content:"";position:absolute;inset:-1px;border-radius:29px;padding:1px;background:conic-gradient(from var(--a,0deg),rgba(255,138,122,.9),rgba(124,196,255,.9),rgba(20,184,166,.7),rgba(255,138,122,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.hero .btn-red{position:relative;overflow:hidden}
+.btn-red::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn-red{position:relative;overflow:hidden}
+
+/* curved dividers */
+.curve{display:block;width:100%;height:70px;margin-top:-1px}
+.curve.up{margin-top:0;margin-bottom:-1px}
+
+/* stats band */
+.statband{background:linear-gradient(120deg,#d33a2c 0%,#a3241a 30%,#1b3f86 70%,#0b1f44 100%);background-size:200% 200%;animation:bgmove 14s ease infinite;color:#fff;padding:3.6rem 0;position:relative;overflow:hidden}
+@keyframes bgmove{50%{background-position:100% 50%}}
+.statband::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.statband .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center}
+.statband b{display:block;font-size:clamp(2.6rem,5vw,4rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.statband div>span{font-size:.88rem;color:#ffe2de;font-weight:600}
+.statband b span{font:inherit;color:inherit}
+.statband .wrap>div+div{border-left:1px solid rgba(255,255,255,.18)}
+
+/* spotlight + tilt cards */
+.spot{position:relative;overflow:hidden;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(79,155,255,.16),transparent 45%)}
+.spot:hover::after{opacity:1}
+.plan.feat.spot::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%)}
+.net .spot::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(124,196,255,.22),transparent 50%)}
+.tilt{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.plan.feat{background:linear-gradient(160deg,#0b1f44,#1b3f86 60%,#2f5fb3);transform:translateY(-14px)}
+.plan.feat{box-shadow:0 40px 70px -25px rgba(47,95,179,.75),0 0 0 1px rgba(124,196,255,.35),0 0 50px -10px rgba(255,138,122,.35)}
+.plans{align-items:stretch;padding-top:14px}
+.plan .ic{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.plan:hover .ic{transform:rotate(-8deg) scale(1.1)}
+
+/* steps connector line animated */
+.steps{position:relative}
+.step{transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+
+/* network constellation */
+.net{isolation:isolate}
+#stars{position:absolute;inset:0;z-index:-1;opacity:.55}
+.net::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 0%,rgba(79,155,255,.25),transparent 50%),radial-gradient(ellipse at 0% 100%,rgba(211,58,44,.22),transparent 45%);pointer-events:none}
+.doc{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.av{box-shadow:0 0 0 3px rgba(255,255,255,.1),0 8px 20px -6px rgba(211,58,44,.6)}
+.chip.on{box-shadow:0 8px 24px -8px rgba(255,255,255,.5)}
+
+/* about logo float */
+.logo-card{animation:float 7s ease-in-out infinite}
+.pillar{transition:transform .3s,box-shadow .3s}
+.pillar:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+
+/* portal shimmer */
+.portal{background:linear-gradient(120deg,#d33a2c,#a3241a 40%,#0b1f44 75%,#1b3f86);background-size:220% 220%;animation:bgmove 12s ease infinite}
+.portal .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%);animation:float 7s ease-in-out infinite;pointer-events:none}
+.lock{transform:rotate(-3deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.lock .f{position:relative;overflow:hidden}
+.lock .f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-100%);animation:sk 2.4s infinite}
+@keyframes sk{to{transform:translateX(100%)}}
+
+/* contact form glow */
+form.card{background:#fff;box-shadow:0 40px 80px -40px rgba(11,31,68,.35);position:relative}
+form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,rgba(211,58,44,.55),rgba(47,95,179,.55)) border-box}
+
+/* cursor glow (desktop, subtle) */
+#glow{position:fixed;left:0;top:0;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(79,155,255,.10),transparent 62%);opacity:0;transition:opacity .4s}
+@media (hover:hover) and (pointer:fine){body.cur #glow{opacity:1}}
+
+/* reveal variants */
+.rv.zoom{transform:scale(.94)}
+.rv.zoom.in{transform:none}
+
+
+/* about photo collage */
+.collage{position:relative;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:190px 160px 150px;gap:12px}
+.collage figure{margin:0;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 20px 40px -22px rgba(11,31,68,.45);clip-path:inset(0 0 100% 0 round 20px);transition:clip-path 1.2s cubic-bezier(.77,0,.18,1)}
+.rv.in .collage figure{clip-path:inset(0 0 0 0 round 20px)}
+.rv.in .collage .c2{transition-delay:.12s}.rv.in .collage .c3{transition-delay:.24s}.rv.in .collage .c4{transition-delay:.36s}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.collage figure:hover img{transform:scale(1.07)}
+.collage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,31,68,.35));pointer-events:none}
+.collage .c1{grid-row:1/3}.collage .c2{grid-column:2;grid-row:1}.collage .c3{grid-column:2;grid-row:2/4}.collage .c4{grid-column:1;grid-row:3}
+.collage .c2 img{object-position:60% 30%}.collage .c3 img{object-position:50% 20%}
+.mini-logo{position:absolute;left:-14px;top:-16px;width:74px;height:74px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -10px rgba(11,31,68,.45);animation:float 6s ease-in-out infinite;z-index:2}
+.mini-logo img{width:58px}
+@media (max-width:620px){.collage{grid-template-rows:150px 120px 120px;gap:8px}.mini-logo{left:-6px;top:-10px;width:58px;height:58px}.mini-logo img{width:46px}}
+
+
+/* resources tabs */
+.rtabs{display:grid;grid-template-columns:340px 1fr;gap:1.6rem;margin-top:3rem;align-items:start}
+.rlist{display:grid;gap:.45rem}
+.rbtn{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;font:inherit;font-weight:700;font-size:.96rem;color:#334155;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.75rem .9rem;cursor:pointer;transition:all .25s}
+.rbtn .ic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eef3fd;color:var(--blue);transition:all .25s}
+.rbtn i{margin-left:auto;font-style:normal;opacity:0;transform:translateX(-6px);transition:all .25s;color:var(--red)}
+.rbtn:hover{border-color:rgba(47,95,179,.4);transform:translateX(4px)}
+.rbtn:hover i{opacity:1;transform:none}
+.rbtn.on{background:linear-gradient(120deg,#0b1f44,#1b3f86);color:#fff;border-color:transparent;box-shadow:0 18px 36px -18px rgba(11,31,68,.7)}
+.rbtn.on .ic{background:rgba(255,255,255,.14);color:#fff}
+.rbtn.on i{opacity:1;transform:none;color:#ff8a7a}
+.rpanel{position:sticky;top:96px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(11,31,68,.4);overflow:hidden;animation:rin .55s cubic-bezier(.2,.7,.2,1)}
+.rimg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f6f8fc}
+.rimg img{width:100%;height:100%;object-fit:cover;object-position:center top;animation:rzoom 1.2s cubic-bezier(.2,.7,.2,1)}
+.rimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,31,68,.35))}
+.rnum{position:absolute;right:1rem;top:1rem;z-index:1;background:rgba(11,31,68,.85);color:#fff;font-weight:800;font-size:1.1rem;padding:.4rem .8rem;border-radius:12px;backdrop-filter:blur(6px)}
+.rnum small{opacity:.6;font-size:.75rem}
+.rtxt{padding:1.6rem 1.8rem 1.9rem}
+.rtxt h3{font-size:1.6rem;margin-bottom:.6rem}
+.rtxt p{color:var(--muted);font-size:1.02rem;line-height:1.7}
+@keyframes rin{from{opacity:.3}}
+@keyframes rzoom{from{transform:scale(1.08)}}
+/* program images on plan cards */
+.plan .pimg{margin:-1.8rem -1.8rem 1.2rem;height:150px;overflow:hidden;border-radius:21px 21px 0 0;position:relative}
+.plan .pimg img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.plan:hover .pimg img{transform:scale(1.07)}
+.plan .pimg+.ic{margin-top:-2.9rem;position:relative;z-index:1;box-shadow:0 10px 20px -8px rgba(11,31,68,.4);border:3px solid #fff}
+.plan.feat .pimg+.ic{border-color:#1b3f86}
+@media (max-width:1000px){.rtabs{grid-template-columns:1fr}.rlist{display:flex;overflow-x:auto;gap:.5rem;padding-bottom:.4rem;scrollbar-width:none}.rlist::-webkit-scrollbar{display:none}.rbtn{flex:0 0 auto;width:auto;white-space:nowrap}.rbtn i{display:none}.rpanel{position:relative;top:0}}
+
+@media (max-width:1000px){
+  .statband .wrap{grid-template-columns:1fr 1fr}
+  .statband .wrap>div:nth-child(3){border-left:0}
+  .plan.feat{transform:none}
+  .f2{display:none}
+  .f1{bottom:-1.8rem}
+  .yrs{right:.4rem;bottom:-2.2rem}
+  .mapwrap{margin-top:1rem}
+  .ecg{bottom:.6rem;height:60px}
+}
+
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .burger{display:block}
+  .nav ul.open{display:flex;flex-direction:column;position:fixed;inset:74px 0 auto 0;background:#fff;padding:1.6rem 6%;gap:1.2rem;font-size:1.15rem;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .nav .btn-red{display:none}
+  .hero .wrap,.about,.contact,.portal{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step::after{display:none}
+  .dir,.qgrid{grid-template-columns:1fr 1fr}
+  .lock{justify-self:start}
+  .mbar{display:flex}
+  .f1{left:.5rem}.f2{right:.5rem}
+}
+@media (max-width:620px){
+  .plans,.steps,.dir,.qgrid,.pillars,.row2{grid-template-columns:1fr}
+  .brand small{display:none}
+  .hstats{gap:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* patient access */
+.portal h3.rec{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin:1.6rem 0 .8rem;color:#fff;opacity:.9}
+.tips{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.tips li{display:flex;gap:.8rem;align-items:flex-start;color:#ffe2de;line-height:1.5}
+.tips .ti{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.tips svg,.login svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login{position:relative;z-index:1;background:rgba(255,255,255,.96);color:#0b1f44;border-radius:22px;padding:1.6rem;display:grid;gap:1rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.login .lh{display:flex;gap:.8rem;align-items:center;padding-bottom:.9rem;border-bottom:1px solid #e6ebf3}
+.login .lk{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#d33a2c,#0b1f44);color:#fff;display:grid;place-items:center}
+.login b{display:block;font-size:1.05rem}.login small{color:#64748b}
+.login label{display:grid;gap:.4rem;font-size:.85rem;font-weight:700;color:#334155}
+.login input{width:100%;box-sizing:border-box;padding:.85rem 1rem;border:1.5px solid #dbe2ee;border-radius:12px;font:inherit;font-weight:500;background:#f8fafc;transition:border-color .2s,box-shadow .2s}
+.login input:focus{outline:none;border-color:#1b3f86;box-shadow:0 0 0 4px rgba(27,63,134,.12);background:#fff}
+.login .pw{position:relative;display:block}.login .pw input{padding-right:3rem}
+.login .eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);border:0;background:none;color:#64748b;cursor:pointer;padding:.4rem;display:grid}
+.login .demo-note{margin:0;font-size:.82rem;color:#0b1f44;background:#eef3fb;border-radius:10px;padding:.7rem .9rem;font-weight:500}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ring"><img src="images/siarmed-emblem.jpg" alt=""></div></div>
+<div id="progress"></div><div id="glow" aria-hidden="true"></div>
+
+<div class="demo" data-en="Design concept by Ricardo Figueroa · Not the official SIARMED website" data-fr="Concept de design par Ricardo Figueroa · Ce n’est pas le site officiel de SIARMED">Concepto de diseño por Ricardo Figueroa · No es el sitio oficial de SIARMED</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="SIARMED">
+      <img src="images/siarmed-emblem.jpg" alt="SIARMED">
+      <b><span class="r">SIAR</span><span class="n">MED</span><small data-en="Health Resources Administrators" data-fr="Administrateurs de ressources en santé">Servicios Médicos Empresariales</small></b>
+    </a>
+    <ul id="links">
+      <li><a href="#nosotros" data-en="About" data-fr="À propos">Nosotros</a></li>
+      <li><a href="#planes" data-en="Plans" data-fr="Régimes">Planes</a></li>
+      <li><a href="#red" data-en="Network" data-fr="Réseau">Red Médica</a></li>
+      <li><a href="#calidad" data-en="Quality" data-fr="Qualité">Calidad</a></li>
+      <li><a href="#pacientes" data-en="Patients" data-fr="Patients">Pacientes</a></li><li><a href="#contacto" data-en="Contact" data-fr="Contact">Contacto</a></li>
+    </ul>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Idioma / Language / Langue"><button class="on" data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr" title="Français (Canada)">FR</button></div>
+      <a class="btn btn-red" href="#pacientes" data-en="Patient Login" data-fr="Accès patients">Acceso Pacientes</a>
+      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg class="ecg" viewBox="0 0 1400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ecgg" x1="0" x2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".3" stop-color="#7cc4ff"/><stop offset=".7" stop-color="#ff8a7a"/><stop offset="1" stop-color="#ff8a7a" stop-opacity="0"/></linearGradient></defs><path d="M0 50 H330 l18 -6 l14 6 H420 l12 -38 l16 76 l14 -60 l10 22 H560 l16 -8 l16 8 H860 l12 -38 l16 76 l14 -60 l10 22 H1000 l16 -8 l16 8 H1400"/></svg>
+  <div class="wrap">
+    <div>
+      <span class="pill rv"><i></i><span data-en="Serving workers on both sides of the border" data-fr="Au service des travailleurs des deux côtés de la frontière">Atendiendo trabajadores a ambos lados de la frontera</span></span>
+      <h1 class="rv d1"><span data-en="Private healthcare for your team," data-fr="Des soins de santé privés pour votre équipe,">Salud privada para tu equipo,</span> <span class="serif grad-text" data-en="on both sides of the border." data-fr="des deux côtés de la frontière.">a ambos lados de la frontera.</span></h1>
+      <p class="lead rv d2" data-en="We design and administer private health plans for companies, so workers and their families get quality medical care at a reasonable cost." data-fr="Nous concevons et administrons des régimes de santé privés pour les entreprises, afin que les travailleurs et leurs familles reçoivent des soins médicaux de qualité à un coût raisonnable.">Diseñamos y administramos planes de salud privados para empresas, para que tus trabajadores y sus familias reciban atención médica de calidad a una cuota razonable.</p>
+      <div class="ctas rv d3">
+        <a class="btn btn-red" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Get a plan quote" data-fr="Obtenir une soumission">Cotiza un plan</span></a>
+        <a class="btn btn-glass" href="#red" data-en="Explore the medical network" data-fr="Voir le réseau médical">Ver red médica</a>
+      </div>
+    </div>
+
+    <div class="rv d2 mapwrap" style="position:relative">
+      <div class="mapcard" id="mapcard">
+        <div class="top"><b data-en="Provider network" data-fr="Réseau de fournisseurs">Red de proveedores</b><span>MX · USA</span></div>
+        <svg viewBox="0 0 520 330" aria-label="Mapa de la red médica en la frontera">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#7cc4ff"/></linearGradient>
+            <radialGradient id="rg"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".35"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <text x="22" y="34" fill="#9fb3db" font-size="11" font-weight="700" letter-spacing="2">USA</text>
+          <text x="22" y="92" fill="#9fb3db" font-size="11" font-weight="700" letter-spacing="2">MÉXICO</text>
+          <path d="M10 60 C90 58 150 64 230 62 S330 74 370 92 S450 112 512 116" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 6"/>
+          <circle cx="250" cy="150" r="120" fill="url(#rg)"/>
+          <!-- links from hub (San Luis RC) -->
+          <g fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round">
+            <path class="flow" d="M250 150 Q150 70 70 112"/>
+            <path class="flow" d="M250 150 Q200 110 160 118"/>
+            <path class="flow" d="M250 150 Q235 120 215 112"/>
+            <path class="flow" d="M250 150 Q380 70 470 190"/>
+          </g>
+          <!-- nodes -->
+          <g font-size="12" font-weight="700" fill="#fff">
+            <circle class="ping" cx="70" cy="112" r="7" fill="#7cc4ff"/><circle cx="70" cy="112" r="6" fill="#7cc4ff"/><text x="38" y="138">Tijuana</text>
+            <circle class="ping" cx="160" cy="118" r="7" fill="#7cc4ff" style="animation-delay:.4s"/><circle cx="160" cy="118" r="6" fill="#7cc4ff"/><text x="128" y="144">Mexicali</text>
+            <circle class="ping" cx="215" cy="112" r="7" fill="#7cc4ff" style="animation-delay:.8s"/><circle cx="215" cy="112" r="6" fill="#7cc4ff"/><text x="168" y="98">Los Algodones</text>
+            <circle class="ping" cx="470" cy="190" r="7" fill="#7cc4ff" style="animation-delay:1.2s"/><circle cx="470" cy="190" r="6" fill="#7cc4ff"/><text x="418" y="216">Cd. Juárez</text>
+            <circle class="ping" cx="250" cy="150" r="12" fill="#ff8a7a"/><circle cx="250" cy="150" r="10" fill="#d33a2c" stroke="#fff" stroke-width="3"/>
+            <text x="206" y="182" font-size="13">San Luis R.C.</text>
+            <text x="216" y="198" font-size="10" fill="#ffb4a8" font-weight="600" data-en="Headquarters" data-fr="Siège social">Oficina central</text>
+          </g>
+          <g transform="translate(22 250)" font-size="11" fill="#c9d6f2">
+            <rect width="476" height="58" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+            <text x="18" y="24" font-weight="700" fill="#fff" data-en="Doctors · Hospitals · Pharmacies · Labs" data-fr="Médecins · Hôpitaux · Pharmacies · Laboratoires">Médicos · Hospitales · Farmacias · Laboratorios</text>
+            <text x="18" y="42" data-en="Dental · Imaging · Rehab · Psychology · Nutrition" data-fr="Dentaire · Imagerie · Réadaptation · Psychologie · Nutrition">Dental · Imagenología · Rehabilitación · Psicología · Nutrición</text>
+          </g>
+        </svg>
+      </div>
+      <div class="floaty f1"><span class="ic" style="background:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-en="Certified providers" data-fr="Fournisseurs certifiés">Proveedores certificados</b><span data-en="Nationally accredited" data-fr="Agréés à l’échelle nationale">Avalados a nivel nacional</span></div></div>
+      <div class="floaty f2"><span class="ic" style="background:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><div><b data-en="Dental & vision" data-fr="Dentaire et optique">Dental y óptica</b><span data-en="In comprehensive plans" data-fr="Dans les régimes complets">En planes integrales</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<div class="ind" aria-label="Industrias">
+  <div class="lbl" data-en="Experience working with" data-fr="Expérience auprès de">Experiencia trabajando con</div>
+  <div class="track" id="indtrack">
+    <span data-en="Maquiladora industry" data-fr="Industrie maquiladora">Industria Maquiladora</span><span data-en="Civil associations" data-fr="Associations civiles">Asociaciones Civiles</span><span data-en="Small &amp; mid-size businesses" data-fr="PME">PYMES</span><span data-en="Schools" data-fr="Établissements d’enseignement">Centros Educativos</span><span data-en="Government offices" data-fr="Bureaux gouvernementaux">Oficinas de Gobierno</span><span data-en="Construction" data-fr="Construction">Constructoras</span><span data-en="Unions &amp; groups" data-fr="Syndicats et regroupements">Sindicatos y Agrupaciones</span><span data-en="Agribusiness" data-fr="Agroentreprises">Agronegocios</span><span data-en="Insurance administrators" data-fr="Administrateurs d’assurances">Administradores de Aseguradoras</span><span data-en="Chambers of commerce" data-fr="Chambres de commerce">Cámaras de Comercio</span><span data-en="Retail stores" data-fr="Commerces de détail">Tiendas</span>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="statband">
+  <div class="wrap">
+    <div class="rv"><b><span data-count="24">24</span>+</b><span data-en="Years of experience" data-fr="Ans d’expérience">Años de experiencia</span></div>
+    <div class="rv d1"><b data-count="5">5</b><span data-en="Border cities" data-fr="Villes frontalières">Ciudades fronterizas</span></div>
+    <div class="rv d2"><b><span data-count="45">45</span>+</b><span data-en="Medical specialties" data-fr="Spécialités médicales">Especialidades médicas</span></div>
+    <div class="rv d3"><b>2</b><span data-en="Countries served" data-fr="Pays desservis">Países atendidos</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="rv" style="position:relative">
+      <div class="collage">
+        <figure class="c1"><img loading="lazy" src="images/about-surgeon.jpg" alt="Cirujano en quirófano"></figure>
+        <figure class="c2"><img loading="lazy" src="images/about-pharmacist.jpg" alt="Farmacéutico sonriente"></figure>
+        <figure class="c3"><img loading="lazy" src="images/about-nurses.jpg" alt="Equipo de enfermería"></figure>
+        <figure class="c4"><img loading="lazy" src="images/about-pharmacy.jpg" alt="Atención en farmacia"></figure>
+        <div class="mini-logo"><img src="images/siarmed-emblem.jpg" alt=""></div>
+      </div>
+      <div class="yrs"><b>24+</b><span data-en="years on the northern border" data-fr="ans à la frontière nord">años en la frontera norte</span></div>
+    </div>
+    <div class="rv d1">
+      <div class="eyebrow" data-en="About us" data-fr="À propos de nous">Nosotros</div>
+      <h2 class="sec-title" data-en="Health resources administration, built for the border." data-fr="L’administration des ressources en santé, pensée pour la frontière.">Administración de recursos médicos, hecha para la frontera.</h2>
+      <p class="sec-sub" data-en="SIARMED is a Mexican company with more than 24 years of experience administering medical resources on Mexico's northern border. We pioneer administrative systems that let our clients offer high-quality health plans to workers on both sides of the Mexico–US border." data-fr="SIARMED est une entreprise mexicaine qui compte plus de 24 ans d’expérience dans l’administration des ressources médicales à la frontière nord du Mexique. Nous sommes des chefs de file en systèmes administratifs qui permettent à nos clients d’offrir des régimes de santé de haute qualité aux travailleurs des deux côtés de la frontière Mexique–États-Unis.">SIARMED es una empresa mexicana con más de 24 años de experiencia en la administración de recursos médicos en la Frontera Norte de México. Somos líderes en sistemas administrativos que permiten a nuestros clientes ofrecer planes de salud de alta calidad a trabajadores de ambos lados de la frontera México–Estados Unidos.</p>
+      <div class="pillars">
+        <div class="pillar spot"><div class="ic" style="background:#fdeeee;color:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><h3 data-en="Commitment" data-fr="Engagement">Compromiso</h3><p data-en="Accredited staff and facilities delivering quality care." data-fr="Du personnel et des installations agréés pour des soins de qualité.">Personal e instalaciones acreditadas para una atención de calidad.</p></div>
+        <div class="pillar spot"><div class="ic" style="background:#eef3fd;color:var(--blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 12l2-2 2 2 3-3"/></svg></div><h3 data-en="Strategy" data-fr="Stratégie">Estrategia</h3><p data-en="Medical and administrative services, integrated with technology." data-fr="Des services médicaux et administratifs intégrés grâce à la technologie.">Servicios médicos y administrativos integrados con tecnología.</p></div>
+        <div class="pillar spot"><div class="ic" style="background:#e7f8f6;color:var(--teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg></div><h3 data-en="Resources" data-fr="Ressources">Recursos</h3><p data-en="Human, financial and material resources focused on you." data-fr="Des ressources humaines, financières et matérielles à votre service.">Recursos humanos, financieros y materiales a tu servicio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<svg class="curve up" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C360 0 1080 0 1440 70 Z" fill="#f6f8fc"/></svg>
+<section id="planes" class="plans-bg">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" data-en="Our specialty" data-fr="Notre spécialité">Nuestra especialidad</div>
+      <h2 class="sec-title" data-en="Health plans for workers in Mexico and the USA." data-fr="Des régimes de santé pour les travailleurs au Mexique et aux États-Unis.">Planes de salud para trabajadores en México y USA.</h2>
+      <p class="sec-sub" data-en="From basic coverage for your operations team to comprehensive plans for executives, all backed by discounts and financing options." data-fr="De la couverture de base pour votre personnel d’exploitation aux régimes complets pour les cadres, le tout appuyé par des rabais et des options de financement.">Desde cobertura básica para tu base operadora hasta planes integrales para ejecutivos, todos respaldados por descuentos y opciones de crédito.</p>
+    </div>
+    <div class="plans">
+      <article class="plan spot tilt rv">
+        <div class="pimg"><img loading="lazy" src="images/prog-basico.jpg" alt=""></div>
+        <div class="ic" style="background:#eef3fd;color:var(--blue)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
+        <h3 data-en="Basic Plan" data-fr="Régime de base">Plan Básico</h3>
+        <p data-en="Covers the essential medical needs of workers and their dependents. Our most affordable option." data-fr="Couvre les besoins médicaux essentiels des travailleurs et de leurs personnes à charge. Notre option la plus abordable.">Cubre las necesidades médicas elementales del trabajador y sus dependientes. Nuestra opción más accesible.</p>
+        <ul><li data-en="Worker + dependents" data-fr="Travailleur et personnes à charge">Trabajador y dependientes</li><li data-en="For operations staff" data-fr="Pour le personnel d’exploitation">Para la base operadora</li><li data-en="Companies with 50+ employees" data-fr="Entreprises de 50 employés et plus">Empresas de 50+ empleados</li></ul>
+      </article>
+      <article class="plan spot tilt feat rv d1">
+        <span class="tag" data-en="Most complete" data-fr="Le plus complet">Más completo</span>
+        <div class="pimg"><img loading="lazy" src="images/prog-integral.jpg" alt=""></div>
+        <div class="ic" style="background:rgba(255,255,255,.12);color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+        <h3 data-en="Comprehensive Plans" data-fr="Régimes complets">Planes Integrales</h3>
+        <p data-en="Designed for mid and senior executives, with broader coverage and optional comfort and accessibility services." data-fr="Conçus pour les cadres intermédiaires et supérieurs, avec une couverture élargie et des services optionnels de confort et d’accessibilité.">Para niveles ejecutivos medios y altos, con mayor cobertura y servicios opcionales de comodidad y accesibilidad.</p>
+        <ul><li data-en="Broader coverage" data-fr="Couverture élargie">Mayor cobertura</li><li data-en="Dental services included" data-fr="Soins dentaires inclus">Servicios dentales incluidos</li><li data-en="Vision services included" data-fr="Soins de la vue inclus">Servicios de óptica incluidos</li></ul>
+      </article>
+      <article class="plan spot tilt rv d2">
+        <div class="pimg"><img loading="lazy" src="images/prog-descuento.jpg" alt=""></div>
+        <div class="ic" style="background:#fdeeee;color:var(--red)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg></div>
+        <h3 data-en="Discounts" data-fr="Rabais">Descuentos</h3>
+        <p data-en="Discount plans for services such as dental and vision that aren't covered by regulation." data-fr="Des programmes de rabais sur des services comme les soins dentaires et la vue, qui ne sont pas couverts par la réglementation.">Planes de descuento en servicios como dental y óptica que por reglamento no estén cubiertos.</p>
+        <ul><li data-en="Discount cards" data-fr="Cartes de rabais">Tarjetas de descuento</li><li data-en="Valid across the whole network" data-fr="Valides dans tout le réseau">Válidas en toda la red</li><li data-en="Complements every plan" data-fr="Complètent tous les régimes">Complementa todos los planes</li></ul>
+      </article>
+      <article class="plan spot tilt rv d3">
+        <div class="pimg"><img loading="lazy" src="images/prog-credito.jpg" alt=""></div>
+        <div class="ic" style="background:#e7f8f6;color:var(--teal)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3 data-en="Credit Systems" data-fr="Systèmes de crédit">Sistemas de Crédito</h3>
+        <p data-en="Financing for workers with specific health needs who couldn't otherwise access private care." data-fr="Du financement pour les travailleurs ayant des besoins de santé particuliers qui ne pourraient autrement accéder aux soins privés.">Financiamiento para trabajadores con necesidades de salud específicas que no puedan costear servicios privados.</p>
+        <ul><li data-en="Flexible financing" data-fr="Financement flexible">Mecanismos financieros flexibles</li><li data-en="Based on work history" data-fr="Selon l’historique de travail">Según trayectoria laboral</li><li data-en="Access to private care" data-fr="Accès aux soins privés">Acceso a servicios privados</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" data-en="How it works" data-fr="Comment ça fonctionne">Cómo funciona</div>
+      <h2 class="sec-title" data-en="From diagnosis to reimbursement, we handle it." data-fr="Du diagnostic au remboursement, on s’occupe de tout.">Del diagnóstico al reembolso, nosotros lo administramos.</h2>
+    </div>
+    <div class="steps">
+      <div class="step spot rv"><h3 data-en="Business diagnosis" data-fr="Diagnostic d’entreprise">Diagnóstico empresarial</h3><p data-en="We study your workforce, needs and budget, and benchmark the options." data-fr="Nous analysons votre effectif, vos besoins et votre budget, et comparons les options du marché.">Analizamos tu plantilla, necesidades y presupuesto, con benchmarking del mercado.</p></div>
+      <div class="step spot rv d1"><h3 data-en="Plan design" data-fr="Conception du régime">Diseño del plan</h3><p data-en="We build the right mix of basic, comprehensive and discount coverage." data-fr="Nous créons la bonne combinaison de couverture de base, complète et de rabais.">Armamos la combinación ideal de cobertura básica, integral y descuentos.</p></div>
+      <div class="step spot rv d2"><h3 data-en="Medical network" data-fr="Réseau médical">Red médica</h3><p data-en="Your team gets access to certified doctors, hospitals, pharmacies and labs." data-fr="Votre équipe a accès à des médecins, hôpitaux, pharmacies et laboratoires certifiés.">Tu equipo accede a médicos, hospitales, farmacias y laboratorios certificados.</p></div>
+      <div class="step spot rv d3"><h3 data-en="Administration" data-fr="Administration">Administración</h3><p data-en="Audits, cost containment, data management and reimbursement processing." data-fr="Audits, contrôle des coûts, gestion des données et traitement des remboursements.">Auditorías, contención de costos, manejo de datos y procesamiento de reembolsos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK DIRECTORY -->
+<section id="red" class="net">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" data-en="Medical panel" data-fr="Répertoire médical">Panel médico</div>
+      <h2 class="sec-title" data-en="A provider network across the border." data-fr="Un réseau de fournisseurs tout le long de la frontière.">Una red de proveedores en toda la frontera.</h2>
+      <p class="sec-sub" data-en="Doctors in more than 45 specialties, plus hospitals, pharmacies, labs, imaging, dental, rehab, psychology and nutrition." data-fr="Des médecins dans plus de 45 spécialités, ainsi que des hôpitaux, pharmacies, laboratoires et services d’imagerie, dentaires, de réadaptation, de psychologie et de nutrition.">Médicos en más de 45 especialidades, además de hospitales, farmacias, laboratorios, imagenología, dental, rehabilitación, psicología y nutrición.</p>
+      <div class="cats">
+        <span data-en="Cardiology" data-fr="Cardiologie">Cardiología</span><span data-en="Pediatrics" data-fr="Pédiatrie">Pediatría</span><span data-en="OB/GYN" data-fr="Obstétrique-gynécologie">Ginecología y Obstetricia</span><span data-en="General surgery" data-fr="Chirurgie générale">Cirugía General</span><span data-en="Dermatology" data-fr="Dermatologie">Dermatología</span><span data-en="Endocrinology" data-fr="Endocrinologie">Endocrinología</span><span data-en="Neurology" data-fr="Neurologie">Neurología</span><span data-en="Oncology" data-fr="Oncologie">Oncología</span><span data-en="Ophthalmology" data-fr="Ophtalmologie">Oftalmología</span><span data-en="Orthopedics" data-fr="Orthopédie">Traumatología y Ortopedia</span><span data-en="Urology" data-fr="Urologie">Urología</span><span data-en="Geriatrics" data-fr="Gériatrie">Geriatría</span><span data-en="+ 30 more" data-fr="+ 30 autres">+ 30 más</span>
+      </div>
+    </div>
+
+    <div class="dir-tools rv">
+      <div class="chips" id="chips">
+        <button class="chip on" data-city="all" data-en="All" data-fr="Toutes">Todas</button>
+        <button class="chip" data-city="San Luis Río Colorado">San Luis R.C.</button>
+        <button class="chip" data-city="Los Algodones">Los Algodones</button>
+        <button class="chip" data-city="Ciudad Juárez">Cd. Juárez</button>
+      </div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb3db" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por nombre o dirección…" data-en-ph="Search by name or address…" data-fr-ph="Rechercher par nom ou adresse…"></label>
+    </div>
+
+    <div class="dir" id="dir"></div>
+    <div class="empty" id="empty" data-en="No providers match your search." data-fr="Aucun fournisseur ne correspond à votre recherche.">No encontramos proveedores con esa búsqueda.</div>
+    <p class="dir-note" data-en="Sample of the medical panel. The full directory, including Mexicali and Tijuana, is available to members." data-fr="Échantillon du répertoire médical. Le répertoire complet, incluant Mexicali et Tijuana, est offert aux membres.">Muestra del panel médico. El directorio completo, incluyendo Mexicali y Tijuana, está disponible para afiliados.</p>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="calidad">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow" data-en="Quality &amp; services" data-fr="Qualité et services">Calidad y servicios</div>
+      <h2 class="sec-title" data-en="Everything your health plan needs, managed." data-fr="Tout ce dont votre régime de santé a besoin, bien géré.">Todo lo que tu plan de salud necesita, administrado.</h2>
+    </div>
+    <div class="rtabs rv" id="rtabs"><div class="rlist" id="rlist"></div><div class="rpanel" id="rpanel"></div></div>
+    <div class="cert rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-en="All our health professionals, hospitals, pharmacies and diagnostic units are accredited and certified by national organizations." data-fr="Tous nos professionnels de la santé, hôpitaux, pharmacies et unités de diagnostic sont agréés et certifiés par des organismes nationaux.">Todos nuestros profesionales de la salud, hospitales, farmacias y unidades de diagnóstico están avalados y certificados por organizaciones de nivel nacional.</span></div>
+  </div>
+</section>
+
+<!-- PATIENT ACCESS -->
+<section id="pacientes" style="padding-top:0">
+  <div class="wrap">
+    <div class="portal rv"><span class="orb" style="width:180px;height:180px;left:44%;top:-60px"></span><span class="orb" style="width:90px;height:90px;left:8%;bottom:-30px;animation-delay:-3s"></span>
+      <div>
+        <div class="eyebrow" data-en="Patient information" data-fr="Information aux patients">Información Pacientes</div>
+        <h2 data-en="Patient access: your medical history, securely online." data-fr="Accès patients : votre dossier médical, en ligne et sécurisé.">Acceso a Pacientes: tu historial médico, seguro y en línea.</h2>
+        <h3 class="rec" data-en="Remember" data-fr="À retenir">Recuerde</h3>
+        <ul class="tips"><li><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></span><span data-en="Your username and password give you secure access to your medical history online." data-fr="Votre nom d’utilisateur et votre mot de passe vous donnent un accès sécurisé à votre dossier médical en ligne.">Su usuario y contraseña le dan acceso seguro a su historial médico en línea.</span></li><li><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span data-en="Try to memorize your password. If you must store it, keep it somewhere safe." data-fr="Essayez de mémoriser votre mot de passe. Si vous devez le noter, gardez-le en lieu sûr.">Procure memorizar su contraseña. Si necesita guardarla, hágalo en un lugar seguro.</span></li><li><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg></span><span data-en="Don’t leave it written on a note on your desk." data-fr="Ne le laissez pas écrit sur un papier sur votre bureau.">No la deje escrita en un papel sobre su escritorio.</span></li><li><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span data-en="If you save it online, use a trusted place that isn’t visible to others." data-fr="Si vous l’enregistrez en ligne, choisissez un endroit fiable et non visible par d’autres.">Si la guarda en línea, que sea un lugar confiable y no visible para cualquiera.</span></li></ul>
+      </div>
+      <form class="login" id="loginForm" autocomplete="off" novalidate>
+        <div class="lh"><span class="lk"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b data-en="Patient Login" data-fr="Accès patients">Acceso a Pacientes</b><small data-en="Members only" data-fr="Réservé aux membres">Solo afiliados</small></div></div>
+        <label><span data-en="Username" data-fr="Nom d’utilisateur">Usuario</span>
+          <input type="text" placeholder="Tu usuario" data-en-ph="Your username" data-fr-ph="Votre nom d’utilisateur"></label>
+        <label><span data-en="Password" data-fr="Mot de passe">Contraseña</span>
+          <span class="pw"><input type="password" id="pwIn" placeholder="••••••••" data-en-ph="••••••••" data-fr-ph="••••••••"><button type="button" class="eye" id="pwEye" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <button type="submit" class="btn btn-red" style="width:100%;justify-content:center" data-en="Sign in →" data-fr="Se connecter →">Ingresar →</button>
+        <p class="demo-note" id="loginNote" hidden data-en="Design preview: this form doesn’t send anything. Once live, it connects to SIARMED’s patient system." data-fr="Aperçu de conception : ce formulaire n’envoie rien. Une fois en ligne, il sera relié au système patients de SIARMED.">Vista de diseño: este formulario no envía nada. Al publicarse, se conecta al sistema de pacientes de SIARMED.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" style="background:var(--bg)">
+  <div class="wrap contact">
+    <div class="rv">
+      <div class="eyebrow" data-en="Contact" data-fr="Contact">Contacto</div>
+      <h2 class="sec-title" data-en="Let's design your company's health plan." data-fr="Concevons ensemble le régime de santé de votre entreprise.">Diseñemos el plan de salud de tu empresa.</h2>
+      <div class="cinfo">
+        <a href="tel:+526535363542"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small data-en="From Mexico" data-fr="Depuis le Mexique">Desde México</small><b>(653) 536-3542</b></span></a>
+        <a href="tel:+526535363542"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><small data-en="From the USA" data-fr="Depuis les États-Unis et le Canada">Desde USA</small><b>011 52 (653) 536-3542</b></span></a>
+        <a href="mailto:info@siarmed.com.mx"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small data-en="E-mail" data-fr="Courriel">E-mail</small><b>info@siarmed.com.mx</b></span></a>
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-en="Office · Fax +52 (653) 536-3616" data-fr="Bureau · Téléc. +52 (653) 536-3616">Oficina · Fax +52 (653) 536-3616</small><b>Calle Morelos 107 Local A, Col. Cuauhtémoc, 83400, San Luis Río Colorado, Son.</b></span></div>
+      </div>
+      <div class="map"><iframe title="Mapa SIARMED" loading="lazy" src="https://www.google.com/maps?q=Calle+Morelos+107,+Cuauht%C3%A9moc,+83400+San+Luis+R%C3%ADo+Colorado,+Son.&output=embed"></iframe></div>
+    </div>
+    <form class="card rv d1" id="form">
+      <h3 data-en="Request a quote" data-fr="Demander une soumission">Solicita una cotización</h3>
+      <div class="row2">
+        <label><span data-en="Name" data-fr="Nom">Nombre</span><input name="nombre" required></label>
+        <label><span data-en="Company" data-fr="Entreprise">Empresa</span><input name="empresa"></label>
+      </div>
+      <div class="row2">
+        <label><span data-en="Phone" data-fr="Téléphone">Teléfono</span><input name="tel" type="tel"></label>
+        <label><span data-en="E-mail" data-fr="Courriel">E-mail</span><input name="email" type="email" required></label>
+      </div>
+      <div class="row2">
+        <label><span data-en="Number of employees" data-fr="Nombre d’employés">Número de empleados</span><select name="empleados"><option>1–49</option><option>50–199</option><option>200–999</option><option>1000+</option></select></label>
+        <label><span data-en="Plan of interest" data-fr="Régime souhaité">Plan de interés</span><select name="plan"><option data-en="Basic" data-fr="De base">Básico</option><option data-en="Comprehensive" data-fr="Complet">Integral</option><option data-en="Discounts" data-fr="Rabais">Descuentos</option><option data-en="Not sure yet" data-fr="Je ne sais pas encore">Aún no sé</option></select></label>
+      </div>
+      <label><span data-en="Message" data-fr="Message">Mensaje</span><textarea name="mensaje"></textarea></label>
+      <button class="btn btn-red" type="submit" style="justify-content:center"><span data-en="Send request" data-fr="Envoyer la demande">Enviar solicitud</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>SIARMED</b> · <span data-en="Health Resources Administrators" data-fr="Administrateurs de ressources en santé">Servicios Médicos Empresariales</span><br>Calle Morelos 107 Local A, San Luis Río Colorado, Sonora</div>
+    <div>© <span id="yr"></span> SIARMED · <span data-en="Design concept" data-fr="Concept de design">Concepto de diseño</span> · <a href="https://siarmed.com.mx/index-6.php" target="_blank" rel="noopener" data-en="Privacy policy" data-fr="Politique de confidentialité">Política de privacidad</a></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Acciones rápidas">
+  <a class="btn btn-line" href="tel:+526535363542"><span data-en="Call" data-fr="Appeler">Llamar</span></a>
+  <a class="btn btn-red" href="#contacto" data-en="Get a quote" data-fr="Soumission">Cotizar</a>
+</nav>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang='es';
+  $('#yr').textContent=new Date().getFullYear();
+
+  // nav
+  const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+  $('#burger').onclick=()=>{$('#links').classList.toggle('open');$('#burger').classList.toggle('x')};
+  $$('#links a').forEach(a=>a.onclick=()=>{$('#links').classList.remove('open');$('#burger').classList.remove('x')});
+
+  // industries marquee: duplicate for seamless loop
+  const t=$('#indtrack');t.innerHTML+=t.innerHTML;
+
+  // quality grid
+  const Q=[
+    ['Control de Calidad','Quality Control','Proveedores avalados y supervisados.','Accredited, supervised providers.','Contrôle de la qualité','Fournisseurs agréés et supervisés.','M20 6 9 17l-5-5',"res-calidad","Todos nuestros profesionales de la salud, así como los hospitales, farmacias y unidades de diagnóstico, están debidamente avalados y certificados por organizaciones de nivel nacional.","All our health professionals, as well as hospitals, pharmacies and diagnostic units, are duly accredited and certified by national organizations.","Tous nos professionnels de la santé, ainsi que les hôpitaux, pharmacies et unités de diagnostic, sont dûment agréés et certifiés par des organismes nationaux."],
+    ['Contención de Costos','Cost Containment','Planes eficientes para tu presupuesto.','Efficient plans for your budget.','Contrôle des coûts','Des régimes efficaces adaptés à votre budget.','M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',"res-costos","La optimización de recursos médicos, así como los estrictos controles de nuestro personal, nos permiten ofrecer los mejores servicios médicos a precios accesibles para las empresas.","Optimizing medical resources, together with strict controls by our staff, lets us offer the best medical services at affordable prices for companies.","L’optimisation des ressources médicales et les contrôles rigoureux de notre personnel nous permettent d’offrir les meilleurs services médicaux à des prix abordables pour les entreprises."],
+    ['Auditorías','Audits','Revisión médica y administrativa.','Medical and administrative review.','Audits','Révision médicale et administrative.','M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',"res-auditorias","Nos permite informar a las empresas contratantes en qué se invirtió cada peso de cada programa de salud, así como las tendencias de utilización y costo de los servicios médicos. Además, nuestros proveedores tienen la certidumbre del reembolso de todos y cada uno de los servicios médicos otorgados a nuestros pacientes.","We show contracting companies exactly where every peso of each health program went, along with usage and cost trends for medical services. Our providers also have the certainty that every service they deliver to our patients will be reimbursed.","Nous indiquons aux entreprises clientes où chaque peso de chaque régime a été investi, ainsi que les tendances d’utilisation et de coût des services médicaux. Nos fournisseurs ont aussi la certitude que chacun des services offerts à nos patients sera remboursé."],
+    ['Diagnósticos Empresariales','Business Diagnostics','Conocemos a fondo tu plantilla.','We get to know your workforce.','Diagnostics d’entreprise','Nous connaissons votre effectif à fond.','M3 3v18h18M7 15l4-4 3 3 5-6',"res-diagnosticos","Las compañías aseguradoras verán en este servicio una gran ayuda al momento de evaluar y tomar riesgos para cotizar los programas de salud. Nuestra suscripción de programas nos permite brindar la información necesaria para la toma de decisiones del mercado asegurador.","Insurance companies find this service a great help when evaluating and taking on risk to quote health programs. Our program underwriting provides the information the insurance market needs to make decisions.","Les compagnies d’assurance y trouvent une aide précieuse pour évaluer et accepter les risques au moment de soumissionner des régimes de santé. Notre souscription fournit l’information nécessaire aux décisions du marché de l’assurance."],
+    ['Benchmarking','Benchmarking','Comparamos opciones del mercado.','We compare market options.','Analyse comparative','Nous comparons les options du marché.','M4 20V10M10 20V4M16 20v-8M22 20H2',"res-benchmarking","El muestreo de las tendencias de los costos por servicios médicos, así como de los programas de salud de otras compañías, nos permite identificar las ventajas competitivas de las compañías aseguradoras que contraten nuestros servicios administrativos.","Sampling cost trends for medical services and other companies’ health programs lets us identify the competitive advantages of insurers that hire our administrative services.","L’analyse des tendances de coûts des services médicaux et des régimes d’autres entreprises nous permet de cerner les avantages concurrentiels des assureurs qui retiennent nos services administratifs."],
+    ['Atención Personalizada','Personal Service','Un equipo que conoce tu cuenta.','A team that knows your account.','Service personnalisé','Une équipe qui connaît votre dossier.','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',"res-atencion","Uno de nuestros grandes valores agregados es rebasar las expectativas de clientes y proveedores a través de una comunicación constante y en ambas direcciones, que nos permite monitorear cómo realizamos nuestra labor articuladora de servicios médicos. Clientes y proveedores tienen acceso a números telefónicos gratuitos (1-800), nacionales e internacionales, para la pronta solución de los problemas más comunes.","One of our greatest added values is exceeding the expectations of clients and providers through constant, two-way communication that lets us monitor how well we coordinate medical services. Clients and providers have toll-free (1-800) numbers, national and international, for quick solutions to the most common issues.","L’une de nos plus grandes valeurs ajoutées est de dépasser les attentes des clients et des fournisseurs grâce à une communication constante et bidirectionnelle qui nous permet de suivre la qualité de notre coordination des services médicaux. Clients et fournisseurs ont accès à des numéros sans frais (1-800), nationaux et internationaux, pour régler rapidement les problèmes les plus courants."],
+    ['Planes de Salud','Health Plans','Diseño a la medida de tu empresa.','Tailored to your company.','Régimes de santé','Conçus sur mesure pour votre entreprise.','M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z',"res-planes","Nuestra amplia experiencia nos ha dado la capacidad de diseñar “planes a la medida y capacidades” de todas las empresas, incluyendo programas integrales de atención médica total para los altos ejecutivos.","Our broad experience lets us design “plans tailored to the size and capacity” of every company, including comprehensive, full-coverage medical programs for senior executives.","Notre vaste expérience nous permet de concevoir des « régimes sur mesure, adaptés à la capacité » de chaque entreprise, y compris des programmes complets de soins médicaux pour les cadres supérieurs."],
+    ['Manejo de Datos','Data Management','Software especializado en salud.','Specialized health software.','Gestion des données','Logiciel spécialisé en santé.','M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',"res-datos","La tecnología de punta en informática nos permite procesar, transmitir y elaborar todo tipo de reportes, desde un simple expediente médico hasta un complejo reporte estadístico de actividades financieras relacionadas con nuestros servicios administrativos.","State-of-the-art information technology lets us process, transmit and produce all kinds of reports, from a simple medical record to complex statistical reports on the financial activity of our administrative services.","Une technologie informatique de pointe nous permet de traiter, transmettre et produire toutes sortes de rapports, du simple dossier médical aux rapports statistiques complexes sur les activités financières liées à nos services administratifs."],
+    ['Procesamiento de Reembolso','Reimbursement Processing','Trámites ágiles y transparentes.','Fast, transparent processing.','Traitement des remboursements','Des démarches rapides et transparentes.','M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',"res-reembolso","Ofrecemos a nuestros proveedores la confianza y la garantía de que sus servicios profesionales serán reembolsados de manera oportuna y eficiente a través de nuestro moderno sistema informático, ahorrando grandes recursos a las compañías aseguradoras en ese rubro.","We give our providers confidence and a guarantee that their professional services will be reimbursed promptly and efficiently through our modern computer system, saving insurance companies significant resources.","Nous offrons à nos fournisseurs la confiance et la garantie que leurs services professionnels seront remboursés rapidement et efficacement grâce à notre système informatique moderne, ce qui fait économiser d’importantes ressources aux compagnies d’assurance."]
+  ];
+  let rIdx=0;
+  window.renderRes=()=>{
+    const T=r=>lang==='en'?r[1]:lang==='fr'?r[4]:r[0];
+    $('#rlist').innerHTML=Q.map((r,i)=>`<button class="rbtn ${i===rIdx?'on':''}" data-i="${i}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="${r[6]}"/></svg></span><span>${T(r)}</span><i>→</i></button>`).join('');
+    const r=Q[rIdx];
+    $('#rpanel').innerHTML=`<div class="rimg"><img src="images/${r[7]}.jpg" alt="${T(r)}"><span class="rnum">${String(rIdx+1).padStart(2,'0')}<small>/09</small></span></div><div class="rtxt"><h3>${T(r)}</h3><p>${lang==='en'?r[9]:lang==='fr'?r[10]:r[8]}</p></div>`;
+    $$('#rlist .rbtn').forEach(b=>b.onclick=()=>{rIdx=+b.dataset.i;renderRes();if(innerWidth<1000)$('#rpanel').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  };
+  renderRes();
+
+  // provider directory (sample from SIARMED's medical panel)
+  const D=[
+    ['Dr. Arturo Herrera Serrano','Los Algodones','Av. B 210, Los Algodones, B.C.','(658) 517-7032','Previa cita','By appointment','Sur rendez-vous'],
+    ['Dra. Violeta Cervantes Federico','San Luis Río Colorado','Av. Kino 12 y 13, P.B. Consultorio #3','(653) 208-5938','Previa cita','By appointment','Sur rendez-vous'],
+    ['Dr. Roberto De Haro','San Luis Río Colorado','Calle Morelos entre Obregón y Madero #107','(653) 534-3045','L–V 9:00–1:30 y 4:00–8:00 · Sáb 9:00–1:30','Mon–Fri 9–1:30 & 4–8 · Sat 9–1:30','Lun–ven 9 h–13 h 30 et 16 h–20 h · Sam 9 h–13 h 30'],
+    ['Dr. Adán Esteban Morales','San Luis Río Colorado','Av. Revolución, Calle 2 y 3 #203','(653) 534-3578','L–V 4–8 pm · Sáb 9–2','Mon–Fri 4–8 pm · Sat 9–2','Lun–ven 16 h–20 h · Sam 9 h–14 h'],
+    ['Dr. Lenin Franco','San Luis Río Colorado','Calle Morelos entre Obregón y Madero #107','(653) 517-5073','Lun, Mié y Vie 9–2','Mon, Wed & Fri 9–2','Lun, mer et ven 9 h–14 h'],
+    ['Dr. Arturo Herrera Arrieta','San Luis Río Colorado','Av. Libertad y 21 #2101','(653) 534-0151','L–V 9:30–1 y 4–8 · Sáb 10–1','Mon–Fri 9:30–1 & 4–8 · Sat 10–1','Lun–ven 9 h 30–13 h et 16 h–20 h · Sam 10 h–13 h'],
+    ['Dr. Francisco Arturo Herrera T.','San Luis Río Colorado','Calle Morelos entre Obregón y Madero #107','(653) 517-5073','Mar y Jue 9–2 y 4–8 · L, M, V 4–8','Tue & Thu 9–2 & 4–8 · Mon, Wed, Fri 4–8','Mar et jeu 9 h–14 h et 16 h–20 h · Lun, mer, ven 16 h–20 h'],
+    ['Dr. Víctor Hugo Maya Cruz','San Luis Río Colorado','Calle 2da. y Cjón. Internacional Ext. 200 Int. 4','(653) 536-9088','L–V 9–5 · Sáb 9–3','Mon–Fri 9–5 · Sat 9–3','Lun–ven 9 h–17 h · Sam 9 h–15 h'],
+    ['Dra. Irene Quezada Guardado','San Luis Río Colorado','Av. Revolución 9 y 10 #910','(653) 534-4812','L–V 10–1 y 5–8 · Sáb 10–1','Mon–Fri 10–1 & 5–8 · Sat 10–1','Lun–ven 10 h–13 h et 17 h–20 h · Sam 10 h–13 h'],
+    ['Dra. Gema Edith Willem López','San Luis Río Colorado','Av. Carranza y Calle 10','(653) 536-3104','L–V 3–8 pm · Sáb 10–3','Mon–Fri 3–8 pm · Sat 10–3','Lun–ven 15 h–20 h · Sam 10 h–15 h'],
+    ['Dra. Hilda Zendejas Espejel','San Luis Río Colorado','Calle Morelos entre Obregón y Madero #107','(653) 534-3045','L–S 10:30–1:30 · Jueves sin consulta','Mon–Sat 10:30–1:30 · No Thursdays','Lun–sam 10 h 30–13 h 30 · Fermé le jeudi'],
+    ['Jennifer Ciriza González','Ciudad Juárez','Blvd. Municipio Libre Sur 2348','(656) 613-1493','','',''],
+    ['Susana Marcela Magos Fuentes','Ciudad Juárez','Calle Ricardo Marquina #6060, Infonavit Casas Grandes','(656) 130-3415','L–V 9–1 y 4–8 (previa cita)','Mon–Fri 9–1 & 4–8 (appt.)','Lun–ven 9 h–13 h et 16 h–20 h (sur rendez-vous)'],
+    ['Ramón Murrieta González','Ciudad Juárez','Av. Rubén Posada Pompa #4308 Suite 1','(656) 613-1493','','','']
+  ];
+  const ini=n=>n.replace(/^(Dra?\.)\s*/,'').split(' ').slice(0,2).map(w=>w[0]).join('');
+  const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>';
+  const clk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  let city='all';
+  function renderDir(){
+    const q=$('#q').value.trim().toLowerCase();
+    const list=D.filter(d=>(city==='all'||d[1]===city)&&(!q||(d[0]+' '+d[2]+' '+d[1]).toLowerCase().includes(q)));
+    $('#dir').innerHTML=list.map(d=>`<article class="doc spot"><div class="h"><span class="av">${ini(d[0])}</span><div><h3>${d[0]}</h3><span class="city">${d[1]}</span></div></div><p>${pin}<span>${d[2]}</span></p>${d[4]?`<p>${clk}<span>${lang==='en'?d[5]:lang==='fr'?d[6]:d[4]}</span></p>`:''}<a class="tel" href="tel:+52${d[3].replace(/\D/g,'')}">📞 ${d[3]}</a></article>`).join('');
+    $('#empty').style.display=list.length?'none':'block';
+  }
+  $$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');city=c.dataset.city;renderDir()});
+  $('#q').addEventListener('input',renderDir);
+  renderDir();
+
+  // language toggle (ES / EN)
+  const store=el=>{if(el.dataset.es===undefined)el.dataset.es=el.innerHTML};
+  function setLang(l){
+    lang=l;document.documentElement.lang=l==='fr'?'fr-CA':l;
+    $$('[data-en]').forEach(el=>{store(el);el.innerHTML=l==='en'?el.dataset.en:l==='fr'?(el.dataset.fr||el.dataset.en):el.dataset.es});
+    $$('[data-en-ph]').forEach(el=>{if(!el.dataset.esPh)el.dataset.esPh=el.placeholder;el.placeholder=l==='en'?el.dataset.enPh:l==='fr'?el.dataset.frPh:el.dataset.esPh});
+    $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+    if(window.splitH1)splitH1();
+    if(window.renderRes)renderRes();
+    renderDir();
+    try{localStorage.setItem('siarmed-lang',l)}catch(e){}
+  }
+  $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  try{const saved=localStorage.getItem('siarmed-lang');if(saved==='en'||saved==='fr')setLang(saved)}catch(e){}
+
+
+  // ===== stunning v2 =====
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // loader
+  const done=()=>{const l=$('#loader');if(!l.classList.contains('done')){l.classList.add('done');setTimeout(()=>$('.hero').classList.add('go'),150)}};
+  addEventListener('load',()=>setTimeout(done,reduce?0:500));setTimeout(done,2200);
+  // split hero headline into words (re-run after language change)
+  window.splitH1=()=>{ $$('.hero h1 > span').forEach(sp=>{ if(sp.querySelector('.w'))return; sp.innerHTML=sp.textContent.split(/(\s+)/).map((t,i)=>/\s+/.test(t)?t:`<span class="w" style="transition-delay:${(i/2)*70}ms">${t}</span>`).join(''); }); };
+  splitH1();
+  // progress bar
+  addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
+  // cursor glow
+  if(fine&&!reduce){document.body.classList.add('cur');const g=$('#glow');let mx=0,my=0,gx=0,gy=0;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});(function l(){gx+=(mx-gx)*.1;gy+=(my-gy)*.1;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(l)})()}
+  // spotlight + tilt (event delegation so dynamic cards work)
+  if(fine&&!reduce){
+    document.addEventListener('mousemove',e=>{const c=e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+      if(c.classList.contains('tilt')){const rx=(y/r.height-.5)*-7,ry=(x/r.width-.5)*7;c.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${c.classList.contains('feat')?-14:-6}px)`}});
+    document.addEventListener('mouseout',e=>{const c=e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+    // map card 3D parallax
+    const mc=$('#mapcard'),hero=$('.hero');
+    hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mc.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`});
+    hero.addEventListener('mouseleave',()=>mc.style.transform='');
+  }
+  // network constellation
+  (function(){const cv=$('#stars');if(!cv)return;const cx=cv.getContext('2d');let W,H,P=[];
+    const size=()=>{const r=devicePixelRatio||1,box=cv.parentElement.getBoundingClientRect();W=box.width;H=box.height;cv.width=W*r;cv.height=H*r;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(r,0,0,r,0,0);P=Array.from({length:Math.min(90,Math.round(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))};
+    size();addEventListener('resize',size);
+    let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+    (function tick(){if(vis&&!reduce){cx.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+      for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(124,196,255,${(1-d/130)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+        cx.fillStyle='rgba(180,215,255,.8)';cx.beginPath();cx.arc(a.x,a.y,1.6,0,7);cx.fill()}}
+      requestAnimationFrame(tick)})();
+  })();
+
+  // quote form -> email
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault();const f=new FormData(e.target);
+    const body=[...f.entries()].map(([k,v])=>`${k}: ${v}`).join('\n');
+    location.href='mailto:info@siarmed.com.mx?subject='+encodeURIComponent('Solicitud de cotización · '+(f.get('empresa')||f.get('nombre')))+'&body='+encodeURIComponent(body);
+  });
+
+  // reveal + counters
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(el=>{if(reduce)return;const end=+el.dataset.count;let t0=null;const st=t=>{t0??=t;const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+  }),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+})();
+
+document.getElementById('pwEye').addEventListener('click',()=>{const i=document.getElementById('pwIn');i.type=i.type==='password'?'text':'password'});
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();e.target.querySelectorAll('input').forEach(i=>i.value='');document.getElementById('loginNote').hidden=false});
+</script>
+</body>
+</html>
