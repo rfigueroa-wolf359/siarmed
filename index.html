@@ -418,6 +418,17 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 .login .pw{position:relative;display:block}.login .pw input{padding-right:3rem}
 .login .eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);border:0;background:none;color:#64748b;cursor:pointer;padding:.4rem;display:grid}
 .login .demo-note{margin:0;font-size:.82rem;color:#0b1f44;background:#eef3fb;border-radius:10px;padding:.7rem .9rem;font-weight:500}
+
+.map{display:block;position:relative;text-decoration:none;color:#0b1f44;transition:transform .25s,box-shadow .25s}
+.map:hover{transform:translateY(-3px);box-shadow:0 24px 44px -24px rgba(11,31,68,.45)}
+.map .mgrid{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);width:44px;height:44px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.map .pin svg{width:100%;height:100%}
+.map .pulse{position:absolute;left:50%;bottom:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(211,58,44,.35);animation:mpulse 1.8s ease-out infinite}
+@keyframes mpulse{from{transform:scale(.6);opacity:1}to{transform:scale(3.2);opacity:0}}
+.map .mtag{position:absolute;left:1rem;top:1rem;background:#fff;border-radius:12px;padding:.55rem .8rem;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);display:grid;line-height:1.25}
+.map .mtag small{color:#64748b;font-size:.75rem}
+.map .mbtn{position:absolute;right:1rem;bottom:1rem;background:#0b1f44;color:#fff;font-weight:700;font-size:.85rem;padding:.6rem 1rem;border-radius:999px}
 </style>
 </head>
 <body>
@@ -685,7 +696,17 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
         <a href="mailto:info@siarmed.com.mx"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small data-en="E-mail" data-fr="Courriel">E-mail</small><b>info@siarmed.com.mx</b></span></a>
         <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-en="Office · Fax +52 (653) 536-3616" data-fr="Bureau · Téléc. +52 (653) 536-3616">Oficina · Fax +52 (653) 536-3616</small><b>Calle Morelos 107 Local A, Col. Cuauhtémoc, 83400, San Luis Río Colorado, Son.</b></span></div>
       </div>
-      <div class="map"><iframe title="Mapa SIARMED" loading="lazy" src="https://www.google.com/maps?q=Calle+Morelos+107,+Cuauht%C3%A9moc,+83400+San+Luis+R%C3%ADo+Colorado,+Son.&output=embed"></iframe></div>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Calle+Morelos+107,+Cuauht%C3%A9moc,+83400+San+Luis+R%C3%ADo+Colorado,+Sonora" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
+        <svg class="mgrid" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="240" fill="#eaf0f8"/>
+          <rect x="210" y="125" width="110" height="52" rx="6" fill="#d6f0e6"/><rect x="350" y="20" width="95" height="80" rx="6" fill="#dfe7f3"/><rect x="85" y="125" width="95" height="50" rx="6" fill="#dfe7f3"/>
+          <g stroke="#fff" stroke-width="14" stroke-linecap="round"><path d="M0 40 L600 50"/><path d="M0 110 L600 104"/><path d="M0 185 L600 193"/><path d="M70 0 L82 240"/><path d="M190 0 L182 240"/><path d="M330 0 L340 240"/><path d="M460 0 L454 240"/><path d="M560 0 L564 240"/></g>
+          <path d="M0 150 C150 120 300 200 600 140" stroke="#ffd9a8" stroke-width="18" fill="none"/>
+        </svg>
+        <span class="pin"><span class="pulse"></span><svg viewBox="0 0 24 24"><path d="M12 22s-8-7-8-12.5a8 8 0 0 1 16 0C20 15 12 22 12 22z" fill="#d33a2c"/><circle cx="12" cy="9.5" r="3" fill="#fff"/></svg></span>
+        <span class="mtag"><b>SIARMED</b><small>Calle Morelos 107 Local A</small></span>
+        <span class="mbtn" data-en="Get directions ↗" data-fr="Itinéraire ↗">Cómo llegar ↗</span>
+      </a>
     </div>
     <form class="card rv d1" id="form">
       <h3 data-en="Request a quote" data-fr="Demander une soumission">Solicita una cotización</h3>
