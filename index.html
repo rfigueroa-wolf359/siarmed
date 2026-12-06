@@ -7,6 +7,16 @@
 <meta name="theme-color" content="#0b1f44">
 <title>SIARMED · Servicios Médicos Empresariales (Concepto de diseño)</title>
 <meta name="description" content="Concepto de diseño para SIARMED: planes de salud privados para trabajadores en la frontera México–Estados Unidos.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rfigueroa-wolf359.github.io/siarmed/">
+<meta property="og:title" content="SIARMED · Propuesta de nuevo sitio web">
+<meta property="og:description" content="Diseño moderno, adaptable a celular y en 3 idiomas (ES/EN/FR) para SIARMED, San Luis Río Colorado.">
+<meta property="og:image" content="https://rfigueroa-wolf359.github.io/siarmed/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
@@ -429,13 +439,19 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 .map .mtag{position:absolute;left:1rem;top:1rem;background:#fff;border-radius:12px;padding:.55rem .8rem;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);display:grid;line-height:1.25}
 .map .mtag small{color:#64748b;font-size:.75rem}
 .map .mbtn{position:absolute;right:1rem;bottom:1rem;background:#0b1f44;color:#fff;font-weight:700;font-size:.85rem;padding:.6rem 1rem;border-radius:999px}
+
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
+.demo-wa{display:inline-flex;align-items:center;gap:.35rem;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;padding:.28rem .75rem;border-radius:999px;font-size:.74rem}
+.demo-wa:hover{background:#15803d}
+.demo-wa[hidden]{display:none}
+#formNote{margin:0;font-size:.85rem;color:#0b1f44;background:#eef3fb;border-radius:10px;padding:.75rem .95rem;font-weight:500}
 </style>
 </head>
 <body>
 <div id="loader"><div class="ring"><img src="images/siarmed-emblem.jpg" alt=""></div></div>
 <div id="progress"></div><div id="glow" aria-hidden="true"></div>
 
-<div class="demo" data-en="Design concept by Ricardo Figueroa · Not the official SIARMED website" data-fr="Concept de design par Ricardo Figueroa · Ce n’est pas le site officiel de SIARMED">Concepto de diseño por Ricardo Figueroa · No es el sitio oficial de SIARMED</div>
+<div class="demo"><span data-en="Proposed new website for SIARMED by Ricardo Figueroa · Not the official site" data-fr="Proposition de nouveau site pour SIARMED par Ricardo Figueroa · Ce n’est pas le site officiel">Propuesta de nuevo sitio para SIARMED por Ricardo Figueroa · No es el sitio oficial</span><a class="demo-wa" id="demoWa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-en="Interested? Message Julio" data-fr="Intéressé? Écrivez à Julio">¿Le interesa? Escríbale a Julio</span></a></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -724,6 +740,7 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
       </div>
       <label><span data-en="Message" data-fr="Message">Mensaje</span><textarea name="mensaje"></textarea></label>
       <button class="btn btn-red" type="submit" style="justify-content:center"><span data-en="Send request" data-fr="Envoyer la demande">Enviar solicitud</span></button>
+      <p id="formNote" hidden data-en="Design preview: this form doesn’t send anything yet. Once live, requests will go straight to SIARMED’s inbox." data-fr="Aperçu de conception : ce formulaire n’envoie encore rien. Une fois en ligne, les demandes iront directement à SIARMED.">Vista de diseño: este formulario todavía no envía nada. Al publicarse, las solicitudes llegarán directo al correo de SIARMED.</p>
     </form>
   </div>
 </section>
@@ -860,9 +877,7 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 
   // quote form -> email
   $('#form').addEventListener('submit',e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    const body=[...f.entries()].map(([k,v])=>`${k}: ${v}`).join('\n');
-    location.href='mailto:info@siarmed.com.mx?subject='+encodeURIComponent('Solicitud de cotización · '+(f.get('empresa')||f.get('nombre')))+'&body='+encodeURIComponent(body);
+    e.preventDefault();e.target.reset();$('#formNote').hidden=false;
   });
 
   // reveal + counters
@@ -874,6 +889,10 @@ form.card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) p
 
 document.getElementById('pwEye').addEventListener('click',()=>{const i=document.getElementById('pwIn');i.type=i.type==='password'?'text':'password'});
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();e.target.querySelectorAll('input').forEach(i=>i.value='');document.getElementById('loginNote').hidden=false});
+
+// ===== Julio's WhatsApp (digits only, with country code, e.g. 5216531234567) =====
+const JULIO_WA='';
+if(JULIO_WA){const a=document.getElementById('demoWa');a.href='https://wa.me/'+JULIO_WA+'?text='+encodeURIComponent('Hola Julio, vi la propuesta del nuevo sitio de SIARMED y me interesa.');a.hidden=false;}
 </script>
 <script data-goatcounter="https://rfigueroa-demos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
